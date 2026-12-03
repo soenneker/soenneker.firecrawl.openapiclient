@@ -138,7 +138,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
         public global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_headers Headers { get => _explicitNullValueHeaders; set { _explicitNullValueHeaders = value; AdditionalData?.Remove("headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headers"); else _explicitNullProperties?.Remove("headers"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_headers _explicitNullValueHeaders = default!;
 #endif
-        /// <summary>If invalid URLs are specified in the urls array, they will be ignored. Instead of them failing the entire request, a batch scrape using the remaining valid URLs will be created, and the invalid URLs will be returned in the invalidURLs field of the response.</summary>
+        /// <summary>When true, invalid URLs in the urls array are skipped. The batch runs on the remaining valid URLs, and the skipped URLs are returned in invalidURLs. When omitted or false, one invalid URL rejects the whole request with a 400 and no job is created.</summary>
         public bool? IgnoreInvalidURLs { get => _explicitNullValueIgnoreInvalidURLs; set { _explicitNullValueIgnoreInvalidURLs = value; AdditionalData?.Remove("ignoreInvalidURLs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ignoreInvalidURLs"); else _explicitNullProperties?.Remove("ignoreInvalidURLs"); } }
         private bool? _explicitNullValueIgnoreInvalidURLs = default!;
         /// <summary>Tags to include in the output.</summary>
@@ -271,7 +271,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
             AdditionalData = new Dictionary<string, object>();
             BlockAds = true;
             CheckPromptInjection = false;
-            IgnoreInvalidURLs = true;
+            IgnoreInvalidURLs = false;
             Lockdown = false;
             MaxAge = 172800000;
             Mobile = false;
