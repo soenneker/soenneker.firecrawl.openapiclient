@@ -22,6 +22,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             else if (parseNode.GetChildNode("favicon") is { } nullNodeFavicon && nullNodeFavicon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Favicon = null;
             if (parseNode.GetChildNode("logo") is null) { _explicitNullValueLogo = default!; _explicitNullProperties?.Remove("logo"); }
             else if (parseNode.GetChildNode("logo") is { } nullNodeLogo && nullNodeLogo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Logo = null;
+            if (parseNode.GetChildNode("logoAlt") is null) { _explicitNullValueLogoAlt = default!; _explicitNullProperties?.Remove("logoAlt"); }
+            else if (parseNode.GetChildNode("logoAlt") is { } nullNodeLogoAlt && nullNodeLogoAlt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogoAlt = null;
+            if (parseNode.GetChildNode("logoHref") is null) { _explicitNullValueLogoHref = default!; _explicitNullProperties?.Remove("logoHref"); }
+            else if (parseNode.GetChildNode("logoHref") is { } nullNodeLogoHref && nullNodeLogoHref.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogoHref = null;
             if (parseNode.GetChildNode("ogImage") is null) { _explicitNullValueOgImage = default!; _explicitNullProperties?.Remove("ogImage"); }
             else if (parseNode.GetChildNode("ogImage") is { } nullNodeOgImage && nullNodeOgImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OgImage = null;
         }
@@ -38,7 +42,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public string Favicon { get => _explicitNullValueFavicon; set { _explicitNullValueFavicon = value; AdditionalData?.Remove("favicon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("favicon"); else _explicitNullProperties?.Remove("favicon"); } }
         private string _explicitNullValueFavicon = default!;
 #endif
-        /// <summary>Logo image URL.</summary>
+        /// <summary>Logo image URL, or a `data:` URI for an inline SVG logo.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Logo { get => _explicitNullValueLogo; set { _explicitNullValueLogo = value; AdditionalData?.Remove("logo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logo"); else _explicitNullProperties?.Remove("logo"); } }
@@ -47,6 +51,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public string Logo { get => _explicitNullValueLogo; set { _explicitNullValueLogo = value; AdditionalData?.Remove("logo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logo"); else _explicitNullProperties?.Remove("logo"); } }
         private string _explicitNullValueLogo = default!;
+#endif
+        /// <summary>Alt text or aria-label of the logo.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LogoAlt { get => _explicitNullValueLogoAlt; set { _explicitNullValueLogoAlt = value; AdditionalData?.Remove("logoAlt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logoAlt"); else _explicitNullProperties?.Remove("logoAlt"); } }
+        private string? _explicitNullValueLogoAlt = default!;
+#nullable restore
+#else
+        public string LogoAlt { get => _explicitNullValueLogoAlt; set { _explicitNullValueLogoAlt = value; AdditionalData?.Remove("logoAlt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logoAlt"); else _explicitNullProperties?.Remove("logoAlt"); } }
+        private string _explicitNullValueLogoAlt = default!;
+#endif
+        /// <summary>Link target of the logo, when the logo is inside a link.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LogoHref { get => _explicitNullValueLogoHref; set { _explicitNullValueLogoHref = value; AdditionalData?.Remove("logoHref"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logoHref"); else _explicitNullProperties?.Remove("logoHref"); } }
+        private string? _explicitNullValueLogoHref = default!;
+#nullable restore
+#else
+        public string LogoHref { get => _explicitNullValueLogoHref; set { _explicitNullValueLogoHref = value; AdditionalData?.Remove("logoHref"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logoHref"); else _explicitNullProperties?.Remove("logoHref"); } }
+        private string _explicitNullValueLogoHref = default!;
 #endif
         /// <summary>Open Graph image URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,10 +105,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "favicon", n => { Favicon = n.GetStringValue(); } },
                 { "logo", n => { Logo = n.GetStringValue(); } },
+                { "logoAlt", n => { LogoAlt = n.GetStringValue(); } },
+                { "logoHref", n => { LogoHref = n.GetStringValue(); } },
                 { "ogImage", n => { OgImage = n.GetStringValue(); } },
             };
         }
@@ -97,6 +123,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("favicon", Favicon);
             writer.WriteStringValue("logo", Logo);
+            writer.WriteStringValue("logoAlt", LogoAlt);
+            writer.WriteStringValue("logoHref", LogoHref);
             writer.WriteStringValue("ogImage", OgImage);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

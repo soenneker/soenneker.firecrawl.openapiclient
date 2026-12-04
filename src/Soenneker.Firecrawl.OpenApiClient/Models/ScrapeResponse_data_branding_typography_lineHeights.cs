@@ -27,25 +27,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The body property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
-        private string? _explicitNullValueBody = default!;
-#nullable restore
-#else
-        public string Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
-        private string _explicitNullValueBody = default!;
-#endif
+        public double? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
+        private double? _explicitNullValueBody = default!;
         /// <summary>The heading property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Heading { get => _explicitNullValueHeading; set { _explicitNullValueHeading = value; AdditionalData?.Remove("heading"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("heading"); else _explicitNullProperties?.Remove("heading"); } }
-        private string? _explicitNullValueHeading = default!;
-#nullable restore
-#else
-        public string Heading { get => _explicitNullValueHeading; set { _explicitNullValueHeading = value; AdditionalData?.Remove("heading"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("heading"); else _explicitNullProperties?.Remove("heading"); } }
-        private string _explicitNullValueHeading = default!;
-#endif
+        public double? Heading { get => _explicitNullValueHeading; set { _explicitNullValueHeading = value; AdditionalData?.Remove("heading"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("heading"); else _explicitNullProperties?.Remove("heading"); } }
+        private double? _explicitNullValueHeading = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_typography_lineHeights"/> and sets the default values.
         /// </summary>
@@ -71,8 +57,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "body", n => { Body = n.GetStringValue(); } },
-                { "heading", n => { Heading = n.GetStringValue(); } },
+                { "body", n => { Body = n.GetDoubleValue(); } },
+                { "heading", n => { Heading = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -82,8 +68,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("body", Body);
-            writer.WriteStringValue("heading", Heading);
+            writer.WriteDoubleValue("body", Body);
+            writer.WriteDoubleValue("heading", Heading);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -20,6 +20,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("animations") is null) { _explicitNullValueAnimations = default!; _explicitNullProperties?.Remove("animations"); }
             else if (parseNode.GetChildNode("animations") is { } nullNodeAnimations && nullNodeAnimations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Animations = null;
+            if (parseNode.GetChildNode("brandName") is null) { _explicitNullValueBrandName = default!; _explicitNullProperties?.Remove("brandName"); }
+            else if (parseNode.GetChildNode("brandName") is { } nullNodeBrandName && nullNodeBrandName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrandName = null;
             if (parseNode.GetChildNode("colors") is null) { _explicitNullValueColors = default!; _explicitNullProperties?.Remove("colors"); }
             else if (parseNode.GetChildNode("colors") is { } nullNodeColors && nullNodeColors.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Colors = null;
             if (parseNode.GetChildNode("colorScheme") is null) { _explicitNullValueColorScheme = default!; _explicitNullProperties?.Remove("colorScheme"); }
@@ -55,6 +57,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations Animations { get => _explicitNullValueAnimations; set { _explicitNullValueAnimations = value; AdditionalData?.Remove("animations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("animations"); else _explicitNullProperties?.Remove("animations"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations _explicitNullValueAnimations = default!;
+#endif
+        /// <summary>Site or brand name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BrandName { get => _explicitNullValueBrandName; set { _explicitNullValueBrandName = value; AdditionalData?.Remove("brandName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brandName"); else _explicitNullProperties?.Remove("brandName"); } }
+        private string? _explicitNullValueBrandName = default!;
+#nullable restore
+#else
+        public string BrandName { get => _explicitNullValueBrandName; set { _explicitNullValueBrandName = value; AdditionalData?.Remove("brandName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brandName"); else _explicitNullProperties?.Remove("brandName"); } }
+        private string _explicitNullValueBrandName = default!;
 #endif
         /// <summary>Brand colors extracted from the page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -119,7 +131,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout Layout { get => _explicitNullValueLayout; set { _explicitNullValueLayout = value; AdditionalData?.Remove("layout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("layout"); else _explicitNullProperties?.Remove("layout"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout _explicitNullValueLayout = default!;
 #endif
-        /// <summary>URL of the primary logo.</summary>
+        /// <summary>URL of the primary logo. Can be a `data:` URI when the logo is an inline SVG.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Logo { get => _explicitNullValueLogo; set { _explicitNullValueLogo = value; AdditionalData?.Remove("logo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logo"); else _explicitNullProperties?.Remove("logo"); } }
@@ -182,9 +194,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "animations", n => { Animations = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations.CreateFromDiscriminatorValue); } },
+                { "brandName", n => { BrandName = n.GetStringValue(); } },
                 { "colorScheme", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_colorScheme>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueColorScheme = default; _explicitNullProperties?.Remove("colorScheme"); AdditionalData["colorScheme"] = unknown; } else { ColorScheme = parsed; AdditionalData.Remove("colorScheme"); } } },
                 { "colors", n => { Colors = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_colors>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_colors.CreateFromDiscriminatorValue); } },
                 { "components", n => { Components = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_components>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_components.CreateFromDiscriminatorValue); } },
@@ -206,6 +219,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations>("animations", Animations);
+            writer.WriteStringValue("brandName", BrandName);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_colors>("colors", Colors);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_colorScheme>("colorScheme", ColorScheme);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_components>("components", Components);
