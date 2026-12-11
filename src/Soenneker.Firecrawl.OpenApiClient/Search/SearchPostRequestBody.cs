@@ -24,6 +24,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             else if (parseNode.GetChildNode("country") is { } nullNodeCountry && nullNodeCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Country = null;
             if (parseNode.GetChildNode("domainTools") is null) { _explicitNullValueDomainTools = default!; _explicitNullProperties?.Remove("domainTools"); }
             else if (parseNode.GetChildNode("domainTools") is { } nullNodeDomainTools && nullNodeDomainTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainTools = null;
+            if (parseNode.GetChildNode("enrichment") is null) { _explicitNullValueEnrichment = default!; _explicitNullProperties?.Remove("enrichment"); }
+            else if (parseNode.GetChildNode("enrichment") is { } nullNodeEnrichment && nullNodeEnrichment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enrichment = null;
             if (parseNode.GetChildNode("enterprise") is null) { _explicitNullValueEnterprise = default!; _explicitNullProperties?.Remove("enterprise"); }
             else if (parseNode.GetChildNode("enterprise") is { } nullNodeEnterprise && nullNodeEnterprise.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enterprise = null;
             if (parseNode.GetChildNode("excludeDomains") is null) { _explicitNullValueExcludeDomains = default!; _explicitNullProperties?.Remove("excludeDomains"); }
@@ -81,6 +83,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <summary>Include tool contracts whose provider matches the domains of the returned web results. Defaults to on when `alexandria` is among the sources; set `false` to disable, or `true` alone to add domain-matched tools beside ordinary web results. Free.</summary>
         public bool? DomainTools { get => _explicitNullValueDomainTools; set { _explicitNullValueDomainTools = value; AdditionalData?.Remove("domainTools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domainTools"); else _explicitNullProperties?.Remove("domainTools"); } }
         private bool? _explicitNullValueDomainTools = default!;
+        /// <summary>Enable or disable automatic supplemental structured enrichment (`data.additionalResults`) alongside web search results at standard `/v2/search` pricing with no extra credits. Enabled by default for standard plans and disabled by default for Enterprise, Zero Data Retention, and restricted configurations. Set to `false` to opt out on a request, or `true` to opt in.</summary>
+        public bool? Enrichment { get => _explicitNullValueEnrichment; set { _explicitNullValueEnrichment = value; AdditionalData?.Remove("enrichment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enrichment"); else _explicitNullProperties?.Remove("enrichment"); } }
+        private bool? _explicitNullValueEnrichment = default!;
         /// <summary>Enterprise search options for Zero Data Retention (ZDR). Use `[&quot;zdr&quot;]` for end-to-end ZDR (10 credits / 10 results) or `[&quot;anon&quot;]` for anonymized ZDR (2 credits / 10 results). Must be enabled for your team.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -218,11 +223,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "categories", n => { Categories = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "domainTools", n => { DomainTools = n.GetBoolValue(); } },
+                { "enrichment", n => { Enrichment = n.GetBoolValue(); } },
                 { "enterprise", n => { Enterprise = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise>()?.AsList(); } },
                 { "excludeDomains", n => { ExcludeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "highlights", n => { Highlights = n.GetBoolValue(); } },
@@ -250,6 +256,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories>("categories", Categories);
             writer.WriteStringValue("country", Country);
             writer.WriteBoolValue("domainTools", DomainTools);
+            writer.WriteBoolValue("enrichment", Enrichment);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise>("enterprise", Enterprise);
             writer.WriteCollectionOfPrimitiveValues<string>("excludeDomains", ExcludeDomains);
             writer.WriteBoolValue("highlights", Highlights);

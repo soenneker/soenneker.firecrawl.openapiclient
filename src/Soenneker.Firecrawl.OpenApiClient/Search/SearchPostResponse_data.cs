@@ -19,6 +19,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additionalResults") is null) { _explicitNullValueAdditionalResults = default!; _explicitNullProperties?.Remove("additionalResults"); }
+            else if (parseNode.GetChildNode("additionalResults") is { } nullNodeAdditionalResults && nullNodeAdditionalResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalResults = null;
             if (parseNode.GetChildNode("images") is null) { _explicitNullValueImages = default!; _explicitNullProperties?.Remove("images"); }
             else if (parseNode.GetChildNode("images") is { } nullNodeImages && nullNodeImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Images = null;
             if (parseNode.GetChildNode("news") is null) { _explicitNullValueNews = default!; _explicitNullProperties?.Remove("news"); }
@@ -31,6 +33,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Optional supplemental structured records attached alongside `data.web` when enrichment matches the query. Omitted when no supplemental records apply; `data.web` is left untouched.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>? AdditionalResults { get => _explicitNullValueAdditionalResults; set { _explicitNullValueAdditionalResults = value; AdditionalData?.Remove("additionalResults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalResults"); else _explicitNullProperties?.Remove("additionalResults"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>? _explicitNullValueAdditionalResults = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults> AdditionalResults { get => _explicitNullValueAdditionalResults; set { _explicitNullValueAdditionalResults = value; AdditionalData?.Remove("additionalResults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalResults"); else _explicitNullProperties?.Remove("additionalResults"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults> _explicitNullValueAdditionalResults = default!;
+#endif
         /// <summary>The images property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,8 +106,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "additionalResults", n => { AdditionalResults = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "images", n => { Images = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "news", n => { News = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool>(global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -109,6 +122,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>("additionalResults", AdditionalResults);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images>("images", Images);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news>("news", News);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool>("tools", Tools);
