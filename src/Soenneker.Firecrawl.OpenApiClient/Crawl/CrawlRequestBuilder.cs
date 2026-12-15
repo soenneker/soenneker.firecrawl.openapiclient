@@ -26,6 +26,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl
             get => new global::Soenneker.Firecrawl.OpenApiClient.Crawl.Active.ActiveRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The paramsPreview property</summary>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewRequestBuilder ParamsPreview
         {
             get => new global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewRequestBuilder(PathParameters, RequestAdapter);

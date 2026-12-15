@@ -17,8 +17,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("finalCrawlerOptions") is null) { _explicitNullValueFinalCrawlerOptions = default!; _explicitNullProperties?.Remove("finalCrawlerOptions"); }
+            else if (parseNode.GetChildNode("finalCrawlerOptions") is { } nullNodeFinalCrawlerOptions && nullNodeFinalCrawlerOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FinalCrawlerOptions = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("promptGeneratedOptions") is null) { _explicitNullValuePromptGeneratedOptions = default!; _explicitNullProperties?.Remove("promptGeneratedOptions"); }
+            else if (parseNode.GetChildNode("promptGeneratedOptions") is { } nullNodePromptGeneratedOptions && nullNodePromptGeneratedOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PromptGeneratedOptions = null;
             if (parseNode.GetChildNode("success") is null) { _explicitNullValueSuccess = default!; _explicitNullProperties?.Remove("success"); }
             else if (parseNode.GetChildNode("success") is { } nullNodeSuccess && nullNodeSuccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Success = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
@@ -27,6 +31,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Effective crawler options after merging `promptGeneratedOptions` with explicit request parameters and defaults. Returned only when `prompt` is provided.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions? FinalCrawlerOptions { get => _explicitNullValueFinalCrawlerOptions; set { _explicitNullValueFinalCrawlerOptions = value; AdditionalData?.Remove("finalCrawlerOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("finalCrawlerOptions"); else _explicitNullProperties?.Remove("finalCrawlerOptions"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions? _explicitNullValueFinalCrawlerOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions FinalCrawlerOptions { get => _explicitNullValueFinalCrawlerOptions; set { _explicitNullValueFinalCrawlerOptions = value; AdditionalData?.Remove("finalCrawlerOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("finalCrawlerOptions"); else _explicitNullProperties?.Remove("finalCrawlerOptions"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions _explicitNullValueFinalCrawlerOptions = default!;
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,6 +50,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
+#endif
+        /// <summary>Crawler options generated from the `prompt` parameter. Returned only when `prompt` is provided.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions? PromptGeneratedOptions { get => _explicitNullValuePromptGeneratedOptions; set { _explicitNullValuePromptGeneratedOptions = value; AdditionalData?.Remove("promptGeneratedOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("promptGeneratedOptions"); else _explicitNullProperties?.Remove("promptGeneratedOptions"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions? _explicitNullValuePromptGeneratedOptions = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions PromptGeneratedOptions { get => _explicitNullValuePromptGeneratedOptions; set { _explicitNullValuePromptGeneratedOptions = value; AdditionalData?.Remove("promptGeneratedOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("promptGeneratedOptions"); else _explicitNullProperties?.Remove("promptGeneratedOptions"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions _explicitNullValuePromptGeneratedOptions = default!;
 #endif
         /// <summary>The success property</summary>
         public bool? Success { get => _explicitNullValueSuccess; set { _explicitNullValueSuccess = value; AdditionalData?.Remove("success"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("success"); else _explicitNullProperties?.Remove("success"); } }
@@ -73,9 +97,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "finalCrawlerOptions", n => { FinalCrawlerOptions = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "promptGeneratedOptions", n => { PromptGeneratedOptions = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions.CreateFromDiscriminatorValue); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -87,7 +113,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_finalCrawlerOptions>("finalCrawlerOptions", FinalCrawlerOptions);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlResponse_promptGeneratedOptions>("promptGeneratedOptions", PromptGeneratedOptions);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("url", Url);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

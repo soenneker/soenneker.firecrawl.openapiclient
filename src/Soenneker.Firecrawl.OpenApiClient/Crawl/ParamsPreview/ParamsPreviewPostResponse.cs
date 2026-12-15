@@ -19,8 +19,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         {
             if (parseNode.GetChildNode("data") is null) { _explicitNullValueData = default!; _explicitNullProperties?.Remove("data"); }
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
+            if (parseNode.GetChildNode("replacement") is null) { _explicitNullValueReplacement = default!; _explicitNullProperties?.Remove("replacement"); }
+            else if (parseNode.GetChildNode("replacement") is { } nullNodeReplacement && nullNodeReplacement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Replacement = null;
             if (parseNode.GetChildNode("success") is null) { _explicitNullValueSuccess = default!; _explicitNullProperties?.Remove("success"); }
             else if (parseNode.GetChildNode("success") is { } nullNodeSuccess && nullNodeSuccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Success = null;
+            if (parseNode.GetChildNode("warnings") is null) { _explicitNullValueWarnings = default!; _explicitNullProperties?.Remove("warnings"); }
+            else if (parseNode.GetChildNode("warnings") is { } nullNodeWarnings && nullNodeWarnings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Warnings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -35,9 +39,29 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         public global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse_data Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse_data _explicitNullValueData = default!;
 #endif
+        /// <summary>Successor endpoint path.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Replacement { get => _explicitNullValueReplacement; set { _explicitNullValueReplacement = value; AdditionalData?.Remove("replacement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replacement"); else _explicitNullProperties?.Remove("replacement"); } }
+        private string? _explicitNullValueReplacement = default!;
+#nullable restore
+#else
+        public string Replacement { get => _explicitNullValueReplacement; set { _explicitNullValueReplacement = value; AdditionalData?.Remove("replacement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replacement"); else _explicitNullProperties?.Remove("replacement"); } }
+        private string _explicitNullValueReplacement = default!;
+#endif
         /// <summary>The success property</summary>
         public bool? Success { get => _explicitNullValueSuccess; set { _explicitNullValueSuccess = value; AdditionalData?.Remove("success"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("success"); else _explicitNullProperties?.Remove("success"); } }
         private bool? _explicitNullValueSuccess = default!;
+        /// <summary>Deprecation and advisory notices for the request.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<string>? _explicitNullValueWarnings = default!;
+#nullable restore
+#else
+        public List<string> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<string> _explicitNullValueWarnings = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse"/> and sets the default values.
         /// </summary>
@@ -61,10 +85,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse_data>(global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse_data.CreateFromDiscriminatorValue); } },
+                { "replacement", n => { Replacement = n.GetStringValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -75,7 +101,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse_data>("data", Data);
+            writer.WriteStringValue("replacement", Replacement);
             writer.WriteBoolValue("success", Success);
+            writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

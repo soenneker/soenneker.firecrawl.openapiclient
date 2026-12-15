@@ -47,6 +47,7 @@ namespace Soenneker.Firecrawl.OpenApiClient
             get => new global::Soenneker.Firecrawl.OpenApiClient.Crawl.CrawlRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The extract property</summary>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractRequestBuilder Extract
         {
             get => new global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractRequestBuilder(PathParameters, RequestAdapter);

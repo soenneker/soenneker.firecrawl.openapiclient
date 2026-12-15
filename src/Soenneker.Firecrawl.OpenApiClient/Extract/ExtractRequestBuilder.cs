@@ -21,6 +21,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract
         /// <summary>Gets an item from the Soenneker.Firecrawl.OpenApiClient.extract.item collection</summary>
         /// <param name="position">The ID of the extract job</param>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Extract.Item.ExtractItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Extract.Item.ExtractItemRequestBuilder this[Guid position]
         {
             get
@@ -47,7 +48,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract
         {
         }
         /// <summary>
-        /// Extract structured data from pages using LLMs
+        /// Deprecated and shutting down (removed for free plans on December 10, 2026; permanent removal on December 17, 2026, 15:00 UTC). Use `POST /v2/scrape` with a `json` format for a single page, `POST /v2/batch/scrape` with a `json` format for per-page results across known URLs, or `POST /v2/agent` for wildcard URLs, combined multi-page answers, or web search. See [Migrating from /extract](https://docs.firecrawl.dev/migrating-from-extract).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -55,6 +56,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractResponse400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractResponse500Error">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractResponse?> PostAsync(global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -76,11 +78,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract
             return await RequestAdapter.SendAsync<global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractResponse>(requestInfo, global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Extract structured data from pages using LLMs
+        /// Deprecated and shutting down (removed for free plans on December 10, 2026; permanent removal on December 17, 2026, 15:00 UTC). Use `POST /v2/scrape` with a `json` format for a single page, `POST /v2/batch/scrape` with a `json` format for per-page results across known URLs, or `POST /v2/agent` for wildcard URLs, combined multi-page answers, or web search. See [Migrating from /extract](https://docs.firecrawl.dev/migrating-from-extract).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -102,6 +105,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Firecrawl.OpenApiClient.Extract.ExtractRequestBuilder(rawUrl, RequestAdapter);

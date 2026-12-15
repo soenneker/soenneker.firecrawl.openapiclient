@@ -34,11 +34,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract.Item
         {
         }
         /// <summary>
-        /// Get the status of an extract job
+        /// Deprecated and shutting down (removed for free plans on December 10, 2026; permanent removal on December 17, 2026, 15:00 UTC). Poll agent runs with `GET /v2/agent/{jobId}` or per-page batch runs with `GET /v2/batch/scrape/{id}`, or use synchronous `POST /v2/scrape` with a `json` format for a single page. See [Migrating from /extract](https://docs.firecrawl.dev/migrating-from-extract).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractStatusResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractStatusResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,10 +53,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractStatusResponse>(requestInfo, global::Soenneker.Firecrawl.OpenApiClient.Models.ExtractStatusResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the status of an extract job
+        /// Deprecated and shutting down (removed for free plans on December 10, 2026; permanent removal on December 17, 2026, 15:00 UTC). Poll agent runs with `GET /v2/agent/{jobId}` or per-page batch runs with `GET /v2/batch/scrape/{id}`, or use synchronous `POST /v2/scrape` with a `json` format for a single page. See [Migrating from /extract](https://docs.firecrawl.dev/migrating-from-extract).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -75,6 +77,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Extract.Item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Extract.Item.ExtractItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Extract.Item.ExtractItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Firecrawl.OpenApiClient.Extract.Item.ExtractItemRequestBuilder(rawUrl, RequestAdapter);

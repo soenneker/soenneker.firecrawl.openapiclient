@@ -33,7 +33,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         {
         }
         /// <summary>
-        /// Preview crawl parameters generated from natural language prompt
+        /// Deprecated as of December 11, 2026. Send the same `prompt` directly to `POST /v2/crawl` instead: its response includes `promptGeneratedOptions` and `finalCrawlerOptions`. Because `POST /v2/crawl` starts a billed crawl, set a low `limit` when checking generated options. Responses include RFC `Deprecation`, `Link`, and `Warning` headers plus `warnings` and `replacement` fields.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -42,6 +42,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         /// <exception cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreview400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreview401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreview500Error">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse?> PostAsync(global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -64,11 +65,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
             return await RequestAdapter.SendAsync<global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse>(requestInfo, global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Preview crawl parameters generated from natural language prompt
+        /// Deprecated as of December 11, 2026. Send the same `prompt` directly to `POST /v2/crawl` instead: its response includes `promptGeneratedOptions` and `finalCrawlerOptions`. Because `POST /v2/crawl` starts a billed crawl, set a low `limit` when checking generated options. Responses include RFC `Deprecation`, `Link`, and `Warning` headers plus `warnings` and `replacement` fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -90,6 +92,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Firecrawl.OpenApiClient.Crawl.ParamsPreview.ParamsPreviewRequestBuilder(rawUrl, RequestAdapter);
