@@ -23,6 +23,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("lane") is null) { _explicitNullValueLane = default!; _explicitNullProperties?.Remove("lane"); }
+            else if (parseNode.GetChildNode("lane") is { } nullNodeLane && nullNodeLane.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lane = null;
+            if (parseNode.GetChildNode("maxCredits") is null) { _explicitNullValueMaxCredits = default!; _explicitNullProperties?.Remove("maxCredits"); }
+            else if (parseNode.GetChildNode("maxCredits") is { } nullNodeMaxCredits && nullNodeMaxCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxCredits = null;
+            if (parseNode.GetChildNode("maxCreditsReached") is null) { _explicitNullValueMaxCreditsReached = default!; _explicitNullProperties?.Remove("maxCreditsReached"); }
+            else if (parseNode.GetChildNode("maxCreditsReached") is { } nullNodeMaxCreditsReached && nullNodeMaxCreditsReached.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxCreditsReached = null;
             if (parseNode.GetChildNode("success") is null) { _explicitNullValueSuccess = default!; _explicitNullProperties?.Remove("success"); }
             else if (parseNode.GetChildNode("success") is { } nullNodeSuccess && nullNodeSuccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Success = null;
             if (parseNode.GetChildNode("warning") is null) { _explicitNullValueWarning = default!; _explicitNullProperties?.Remove("warning"); }
@@ -54,6 +60,15 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
+        /// <summary>The lane the search ran in. `null` when lanes are not enabled for the team.</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_lane? Lane { get => _explicitNullValueLane; set { _explicitNullValueLane = value; AdditionalData?.Remove("lane"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lane"); else _explicitNullProperties?.Remove("lane"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_lane? _explicitNullValueLane = default!;
+        /// <summary>The most this search could charge. `null` for Instant.</summary>
+        public int? MaxCredits { get => _explicitNullValueMaxCredits; set { _explicitNullValueMaxCredits = value; AdditionalData?.Remove("maxCredits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxCredits"); else _explicitNullProperties?.Remove("maxCredits"); } }
+        private int? _explicitNullValueMaxCredits = default!;
+        /// <summary>`true` when the maximum stopped Ultra from calling another paid source or capped the charge.</summary>
+        public bool? MaxCreditsReached { get => _explicitNullValueMaxCreditsReached; set { _explicitNullValueMaxCreditsReached = value; AdditionalData?.Remove("maxCreditsReached"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxCreditsReached"); else _explicitNullProperties?.Remove("maxCreditsReached"); } }
+        private bool? _explicitNullValueMaxCreditsReached = default!;
         /// <summary>The success property</summary>
         public bool? Success { get => _explicitNullValueSuccess; set { _explicitNullValueSuccess = value; AdditionalData?.Remove("success"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("success"); else _explicitNullProperties?.Remove("success"); } }
         private bool? _explicitNullValueSuccess = default!;
@@ -90,11 +105,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "creditsUsed", n => { CreditsUsed = n.GetIntValue(); } },
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "lane", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_lane>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLane = default; _explicitNullProperties?.Remove("lane"); AdditionalData["lane"] = unknown; } else { Lane = parsed; AdditionalData.Remove("lane"); } } },
+                { "maxCredits", n => { MaxCredits = n.GetIntValue(); } },
+                { "maxCreditsReached", n => { MaxCreditsReached = n.GetBoolValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
             };
@@ -109,6 +127,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             writer.WriteIntValue("creditsUsed", CreditsUsed);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data>("data", Data);
             writer.WriteStringValue("id", Id);
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_lane>("lane", Lane);
+            writer.WriteIntValue("maxCredits", MaxCredits);
+            writer.WriteBoolValue("maxCreditsReached", MaxCreditsReached);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("warning", Warning);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -22,10 +22,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             else if (parseNode.GetChildNode("categories") is { } nullNodeCategories && nullNodeCategories.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Categories = null;
             if (parseNode.GetChildNode("country") is null) { _explicitNullValueCountry = default!; _explicitNullProperties?.Remove("country"); }
             else if (parseNode.GetChildNode("country") is { } nullNodeCountry && nullNodeCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Country = null;
+            if (parseNode.GetChildNode("date") is null) { _explicitNullValueDate = default!; _explicitNullProperties?.Remove("date"); }
+            else if (parseNode.GetChildNode("date") is { } nullNodeDate && nullNodeDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Date = null;
             if (parseNode.GetChildNode("domainTools") is null) { _explicitNullValueDomainTools = default!; _explicitNullProperties?.Remove("domainTools"); }
             else if (parseNode.GetChildNode("domainTools") is { } nullNodeDomainTools && nullNodeDomainTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainTools = null;
-            if (parseNode.GetChildNode("enrichment") is null) { _explicitNullValueEnrichment = default!; _explicitNullProperties?.Remove("enrichment"); }
-            else if (parseNode.GetChildNode("enrichment") is { } nullNodeEnrichment && nullNodeEnrichment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enrichment = null;
             if (parseNode.GetChildNode("enterprise") is null) { _explicitNullValueEnterprise = default!; _explicitNullProperties?.Remove("enterprise"); }
             else if (parseNode.GetChildNode("enterprise") is { } nullNodeEnterprise && nullNodeEnterprise.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enterprise = null;
             if (parseNode.GetChildNode("excludeDomains") is null) { _explicitNullValueExcludeDomains = default!; _explicitNullProperties?.Remove("excludeDomains"); }
@@ -36,6 +36,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             else if (parseNode.GetChildNode("ignoreInvalidURLs") is { } nullNodeIgnoreInvalidURLs && nullNodeIgnoreInvalidURLs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IgnoreInvalidURLs = null;
             if (parseNode.GetChildNode("includeDomains") is null) { _explicitNullValueIncludeDomains = default!; _explicitNullProperties?.Remove("includeDomains"); }
             else if (parseNode.GetChildNode("includeDomains") is { } nullNodeIncludeDomains && nullNodeIncludeDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeDomains = null;
+            if (parseNode.GetChildNode("lane") is null) { _explicitNullValueLane = default!; _explicitNullProperties?.Remove("lane"); }
+            else if (parseNode.GetChildNode("lane") is { } nullNodeLane && nullNodeLane.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lane = null;
             if (parseNode.GetChildNode("limit") is null) { _explicitNullValueLimit = default!; _explicitNullProperties?.Remove("limit"); }
             else if (parseNode.GetChildNode("limit") is { } nullNodeLimit && nullNodeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limit = null;
             if (parseNode.GetChildNode("location") is null) { _explicitNullValueLocation = default!; _explicitNullProperties?.Remove("location"); }
@@ -80,12 +82,19 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public string Country { get => _explicitNullValueCountry; set { _explicitNullValueCountry = value; AdditionalData?.Remove("country"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("country"); else _explicitNullProperties?.Remove("country"); } }
         private string _explicitNullValueCountry = default!;
 #endif
+        /// <summary>Structured ISO date range filter (`YYYY-MM-DD`). Specify `from`, `to`, or both (`from` must be on or before `to`). Maps to a custom date range for `web` and `news` sources and to `from`/`to` bounds for the `papers` source (where per-source `from`/`to` overrides top-level `date`). Cannot be combined with `tbs`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date? Date { get => _explicitNullValueDate; set { _explicitNullValueDate = value; AdditionalData?.Remove("date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date"); else _explicitNullProperties?.Remove("date"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date? _explicitNullValueDate = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date Date { get => _explicitNullValueDate; set { _explicitNullValueDate = value; AdditionalData?.Remove("date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date"); else _explicitNullProperties?.Remove("date"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date _explicitNullValueDate = default!;
+#endif
         /// <summary>Include tool contracts whose provider matches the domains of the returned web results. Defaults to on when `alexandria` is among the sources; set `false` to disable, or `true` alone to add domain-matched tools beside ordinary web results. Free.</summary>
         public bool? DomainTools { get => _explicitNullValueDomainTools; set { _explicitNullValueDomainTools = value; AdditionalData?.Remove("domainTools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domainTools"); else _explicitNullProperties?.Remove("domainTools"); } }
         private bool? _explicitNullValueDomainTools = default!;
-        /// <summary>Enable or disable automatic supplemental structured enrichment (`data.additionalResults`) alongside web search results at standard `/v2/search` pricing with no extra credits. Enabled by default for standard plans and disabled by default for Enterprise, Zero Data Retention, and restricted configurations. Set to `false` to opt out on a request, or `true` to opt in.</summary>
-        public bool? Enrichment { get => _explicitNullValueEnrichment; set { _explicitNullValueEnrichment = value; AdditionalData?.Remove("enrichment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enrichment"); else _explicitNullProperties?.Remove("enrichment"); } }
-        private bool? _explicitNullValueEnrichment = default!;
         /// <summary>Enterprise search options for Zero Data Retention (ZDR). Use `[&quot;zdr&quot;]` for end-to-end ZDR (10 credits / 10 results) or `[&quot;anon&quot;]` for anonymized ZDR (2 credits / 10 results). Must be enabled for your team.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,7 +105,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise?> Enterprise { get => _explicitNullValueEnterprise; set { _explicitNullValueEnterprise = value; AdditionalData?.Remove("enterprise"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise"); else _explicitNullProperties?.Remove("enterprise"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise?> _explicitNullValueEnterprise = default!;
 #endif
-        /// <summary>Excludes search results from the specified domains. Domains should be hostnames only, without protocol or path. Cannot be used with includeDomains.</summary>
+        /// <summary>Excludes search results from the specified domains. Domains should be hostnames only, without protocol or path. Can be combined with `includeDomains`; `excludeDomains` takes precedence for subdomains, and exact duplicates across both lists are rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ExcludeDomains { get => _explicitNullValueExcludeDomains; set { _explicitNullValueExcludeDomains = value; AdditionalData?.Remove("excludeDomains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("excludeDomains"); else _explicitNullProperties?.Remove("excludeDomains"); } }
@@ -106,13 +115,20 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public List<string> ExcludeDomains { get => _explicitNullValueExcludeDomains; set { _explicitNullValueExcludeDomains = value; AdditionalData?.Remove("excludeDomains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("excludeDomains"); else _explicitNullProperties?.Remove("excludeDomains"); } }
         private List<string> _explicitNullValueExcludeDomains = default!;
 #endif
-        /// <summary>Generate query-relevant highlights for search results. Set to false to return provider descriptions or snippets without highlighting.</summary>
-        public bool? Highlights { get => _explicitNullValueHighlights; set { _explicitNullValueHighlights = value; AdditionalData?.Remove("highlights"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("highlights"); else _explicitNullProperties?.Remove("highlights"); } }
-        private bool? _explicitNullValueHighlights = default!;
+        /// <summary>Generate query-relevant highlights for search results. Set to `false` to return provider descriptions or snippets without highlighting, `true` to enable highlights, or `{ &quot;maxCharacters&quot;: 500 }` to enable highlights with a per-result character cap (`100` to `20000`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights? Highlights { get => _explicitNullValueHighlights; set { _explicitNullValueHighlights = value; AdditionalData?.Remove("highlights"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("highlights"); else _explicitNullProperties?.Remove("highlights"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights? _explicitNullValueHighlights = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights Highlights { get => _explicitNullValueHighlights; set { _explicitNullValueHighlights = value; AdditionalData?.Remove("highlights"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("highlights"); else _explicitNullProperties?.Remove("highlights"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights _explicitNullValueHighlights = default!;
+#endif
         /// <summary>Excludes URLs from the search results that are invalid for other Firecrawl endpoints. This helps reduce errors if you are piping data from search into other Firecrawl API endpoints.</summary>
         public bool? IgnoreInvalidURLs { get => _explicitNullValueIgnoreInvalidURLs; set { _explicitNullValueIgnoreInvalidURLs = value; AdditionalData?.Remove("ignoreInvalidURLs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ignoreInvalidURLs"); else _explicitNullProperties?.Remove("ignoreInvalidURLs"); } }
         private bool? _explicitNullValueIgnoreInvalidURLs = default!;
-        /// <summary>Restricts search results to the specified domains. Domains should be hostnames only, without protocol or path. Cannot be used with excludeDomains.</summary>
+        /// <summary>Restricts search results to the specified domains. Domains should be hostnames only, without protocol or path. Can be combined with `excludeDomains` (for example, include a parent domain and exclude a subdomain); exact duplicates across both lists are rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? IncludeDomains { get => _explicitNullValueIncludeDomains; set { _explicitNullValueIncludeDomains = value; AdditionalData?.Remove("includeDomains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeDomains"); else _explicitNullProperties?.Remove("includeDomains"); } }
@@ -122,6 +138,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public List<string> IncludeDomains { get => _explicitNullValueIncludeDomains; set { _explicitNullValueIncludeDomains = value; AdditionalData?.Remove("includeDomains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeDomains"); else _explicitNullProperties?.Remove("includeDomains"); } }
         private List<string> _explicitNullValueIncludeDomains = default!;
 #endif
+        /// <summary>Search lane. `instant` is the standard rate, 2 credits per 10 results. `ultra` also calls paid sources for structured records in `data.additionalResults`, charging each source&apos;s own price, up to 20 credits for the search, and caps the timeout at 20 seconds. Zero data retention requests run as `instant`. See [Search lanes](/features/search#search-lanes-instant-and-ultra).</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_lane? Lane { get => _explicitNullValueLane; set { _explicitNullValueLane = value; AdditionalData?.Remove("lane"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lane"); else _explicitNullProperties?.Remove("lane"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_lane? _explicitNullValueLane = default!;
         /// <summary>Maximum number of results to return (per source type when using multiple sources)</summary>
         public int? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private int? _explicitNullValueLimit = default!;
@@ -158,7 +177,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions ScrapeOptions { get => _explicitNullValueScrapeOptions; set { _explicitNullValueScrapeOptions = value; AdditionalData?.Remove("scrapeOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scrapeOptions"); else _explicitNullProperties?.Remove("scrapeOptions"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions _explicitNullValueScrapeOptions = default!;
 #endif
-        /// <summary>Sources to search. Will determine the arrays available in the response. Defaults to [&apos;web&apos;]. The plain string form (e.g. `[&quot;web&quot;, &quot;alexandria&quot;]`) is also accepted. The `alexandria` source returns tool contracts discovered from the Alexandria catalogue in `data.tools` instead of search results; it is free and is never counted in `creditsUsed`. Requires the team&apos;s Alexandria access to be enabled (403 otherwise).</summary>
+        /// <summary>Sources to search. Will determine the arrays available in the response. Defaults to [&apos;web&apos;]. Plain string values (e.g. `[&quot;web&quot;, &quot;papers&quot;]`) and mixed string/object arrays are also accepted. The `papers` source queries the Research Index and returns structured paper records in `data.papers`; it is free and is never counted in `creditsUsed` (subject to the Research Index rate and daily limits). The `alexandria` source returns tool contracts discovered from the Alexandria catalogue in `data.tools` instead of search results; it is free and is never counted in `creditsUsed`. Requires the team&apos;s Alexandria access to be enabled (403 otherwise).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_sources>? Sources { get => _explicitNullValueSources; set { _explicitNullValueSources = value; AdditionalData?.Remove("sources"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sources"); else _explicitNullProperties?.Remove("sources"); } }
@@ -168,7 +187,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_sources> Sources { get => _explicitNullValueSources; set { _explicitNullValueSources = value; AdditionalData?.Remove("sources"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sources"); else _explicitNullProperties?.Remove("sources"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_sources> _explicitNullValueSources = default!;
 #endif
-        /// <summary>Time-based search parameter. Supports predefined time ranges (`qdr:h`, `qdr:d`, `qdr:w`, `qdr:m`, `qdr:y`), custom date ranges (`cdr:1,cd_min:MM/DD/YYYY,cd_max:MM/DD/YYYY`), and sort by date (`sbd:1`). Values can be combined, e.g. `sbd:1,qdr:w`.</summary>
+        /// <summary>Time-based search parameter. Supports predefined time ranges (`qdr:h`, `qdr:d`, `qdr:w`, `qdr:m`, `qdr:y`), custom date ranges (`cdr:1,cd_min:MM/DD/YYYY,cd_max:MM/DD/YYYY`), and sort by date (`sbd:1`). Values can be combined, e.g. `sbd:1,qdr:w`. Cannot be combined with `date`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tbs { get => _explicitNullValueTbs; set { _explicitNullValueTbs = value; AdditionalData?.Remove("tbs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tbs"); else _explicitNullProperties?.Remove("tbs"); } }
@@ -201,8 +220,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         {
             AdditionalData = new Dictionary<string, object>();
             Country = "US";
-            Highlights = true;
             IgnoreInvalidURLs = false;
+            Lane = global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_lane.Instant;
             Limit = 10;
             Timeout = 60000;
             ToolDetail = global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_toolDetail.Compact;
@@ -223,17 +242,18 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "categories", n => { Categories = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetStringValue(); } },
+                { "date", n => { Date = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date.CreateFromDiscriminatorValue); } },
                 { "domainTools", n => { DomainTools = n.GetBoolValue(); } },
-                { "enrichment", n => { Enrichment = n.GetBoolValue(); } },
                 { "enterprise", n => { Enterprise = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise>()?.AsList(); } },
                 { "excludeDomains", n => { ExcludeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "highlights", n => { Highlights = n.GetBoolValue(); } },
+                { "highlights", n => { Highlights = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights.CreateFromDiscriminatorValue); } },
                 { "ignoreInvalidURLs", n => { IgnoreInvalidURLs = n.GetBoolValue(); } },
                 { "includeDomains", n => { IncludeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "lane", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_lane>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLane = default; _explicitNullProperties?.Remove("lane"); AdditionalData["lane"] = unknown; } else { Lane = parsed; AdditionalData.Remove("lane"); } } },
                 { "limit", n => { Limit = n.GetIntValue(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "query", n => { Query = n.GetStringValue(); } },
@@ -255,13 +275,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_categories>("categories", Categories);
             writer.WriteStringValue("country", Country);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_date>("date", Date);
             writer.WriteBoolValue("domainTools", DomainTools);
-            writer.WriteBoolValue("enrichment", Enrichment);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_enterprise>("enterprise", Enterprise);
             writer.WriteCollectionOfPrimitiveValues<string>("excludeDomains", ExcludeDomains);
-            writer.WriteBoolValue("highlights", Highlights);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights>("highlights", Highlights);
             writer.WriteBoolValue("ignoreInvalidURLs", IgnoreInvalidURLs);
             writer.WriteCollectionOfPrimitiveValues<string>("includeDomains", IncludeDomains);
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_lane>("lane", Lane);
             writer.WriteIntValue("limit", Limit);
             writer.WriteStringValue("location", Location);
             writer.WriteStringValue("query", Query);
@@ -351,7 +372,76 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember4"/>
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_highlightsMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SearchPostRequestBody_highlights : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_highlightsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_highlightsMember1? SearchPostRequestBodyHighlightsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_highlightsMember1 SearchPostRequestBodyHighlightsMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+            // A null union input must not initialize an object branch.
+            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
+            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights();
+
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody.SearchPostRequestBody_highlights();
+                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedBoolean && parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(SearchPostRequestBodyHighlightsMember1 != null)
+                {
+                    return SearchPostRequestBodyHighlightsMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+            // Empty composed wrappers serialize as JSON null.
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (Boolean == null && SearchPostRequestBodyHighlightsMember1 == null) { writer.WriteNullValue(null); return; }
+
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(SearchPostRequestBodyHighlightsMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_highlightsMember1>(null, SearchPostRequestBodyHighlightsMember1);
+                }
+                else if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember4"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember5"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SearchPostRequestBody_sources : IComposedTypeWrapper, IParsable
@@ -387,6 +477,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
 #nullable restore
 #else
             public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember4 SearchPostRequestBodySourcesMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember5? SearchPostRequestBodySourcesMember5 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember5 SearchPostRequestBodySourcesMember5 { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -426,6 +524,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
                 {
                     return SearchPostRequestBodySourcesMember4.GetFieldDeserializers();
                 }
+                else if(SearchPostRequestBodySourcesMember5 != null)
+                {
+                    return SearchPostRequestBodySourcesMember5.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -436,7 +538,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             {
             // Empty composed wrappers serialize as JSON null.
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (SearchPostRequestBodySourcesMember1 == null && SearchPostRequestBodySourcesMember2 == null && SearchPostRequestBodySourcesMember3 == null && SearchPostRequestBodySourcesMember4 == null) { writer.WriteNullValue(null); return; }
+            if (SearchPostRequestBodySourcesMember1 == null && SearchPostRequestBodySourcesMember2 == null && SearchPostRequestBodySourcesMember3 == null && SearchPostRequestBodySourcesMember4 == null && SearchPostRequestBodySourcesMember5 == null) { writer.WriteNullValue(null); return; }
 
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
                 if(SearchPostRequestBodySourcesMember1 != null)
@@ -454,6 +556,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
                 else if(SearchPostRequestBodySourcesMember4 != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember4>(null, SearchPostRequestBodySourcesMember4);
+                }
+                else if(SearchPostRequestBodySourcesMember5 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostRequestBody_sourcesMember5>(null, SearchPostRequestBodySourcesMember5);
                 }
             }
         }

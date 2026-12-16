@@ -25,6 +25,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             else if (parseNode.GetChildNode("images") is { } nullNodeImages && nullNodeImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Images = null;
             if (parseNode.GetChildNode("news") is null) { _explicitNullValueNews = default!; _explicitNullProperties?.Remove("news"); }
             else if (parseNode.GetChildNode("news") is { } nullNodeNews && nullNodeNews.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) News = null;
+            if (parseNode.GetChildNode("papers") is null) { _explicitNullValuePapers = default!; _explicitNullProperties?.Remove("papers"); }
+            else if (parseNode.GetChildNode("papers") is { } nullNodePapers && nullNodePapers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Papers = null;
             if (parseNode.GetChildNode("tools") is null) { _explicitNullValueTools = default!; _explicitNullProperties?.Remove("tools"); }
             else if (parseNode.GetChildNode("tools") is { } nullNodeTools && nullNodeTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tools = null;
             if (parseNode.GetChildNode("web") is null) { _explicitNullValueWeb = default!; _explicitNullProperties?.Remove("web"); }
@@ -62,6 +64,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
 #else
         public List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news> News { get => _explicitNullValueNews; set { _explicitNullValueNews = value; AdditionalData?.Remove("news"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("news"); else _explicitNullProperties?.Remove("news"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news> _explicitNullValueNews = default!;
+#endif
+        /// <summary>Ranked paper records from the Research Index. Present when `papers` is among the sources; up to `limit` results. Free and never counted in `creditsUsed`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult>? Papers { get => _explicitNullValuePapers; set { _explicitNullValuePapers = value; AdditionalData?.Remove("papers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("papers"); else _explicitNullProperties?.Remove("papers"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult>? _explicitNullValuePapers = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult> Papers { get => _explicitNullValuePapers; set { _explicitNullValuePapers = value; AdditionalData?.Remove("papers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("papers"); else _explicitNullProperties?.Remove("papers"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult> _explicitNullValuePapers = default!;
 #endif
         /// <summary>Tool contracts discovered from the Alexandria catalogue. Present when `alexandria` is among the sources or when `domainTools` was requested; up to `limit` results per discovery source (semantic matches from the `alexandria` source, domain matches from `domainTools`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,11 +118,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "additionalResults", n => { AdditionalResults = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "images", n => { Images = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "news", n => { News = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "papers", n => { Papers = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult>(global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool>(global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "web", n => { Web = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_web>(global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_web.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -125,6 +138,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Search
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_additionalResults>("additionalResults", AdditionalResults);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_images>("images", Images);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_news>("news", News);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ResearchPaperResult>("papers", Papers);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.DiscoveredTool>("tools", Tools);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Search.SearchPostResponse_data_web>("web", Web);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
