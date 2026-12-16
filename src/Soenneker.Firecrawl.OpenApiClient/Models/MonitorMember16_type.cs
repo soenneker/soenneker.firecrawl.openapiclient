@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum MonitorMember16_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "video")]
+        [EnumMember(Value = "branding")]
         #pragma warning disable CS1591
-        Video,
+        Branding,
         #pragma warning restore CS1591
     }
 }

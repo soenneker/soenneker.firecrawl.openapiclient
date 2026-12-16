@@ -20,6 +20,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("javascriptReturns") is null) { _explicitNullValueJavascriptReturns = default!; _explicitNullProperties?.Remove("javascriptReturns"); }
             else if (parseNode.GetChildNode("javascriptReturns") is { } nullNodeJavascriptReturns && nullNodeJavascriptReturns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JavascriptReturns = null;
+            if (parseNode.GetChildNode("outcomes") is null) { _explicitNullValueOutcomes = default!; _explicitNullProperties?.Remove("outcomes"); }
+            else if (parseNode.GetChildNode("outcomes") is { } nullNodeOutcomes && nullNodeOutcomes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Outcomes = null;
             if (parseNode.GetChildNode("pdfs") is null) { _explicitNullValuePdfs = default!; _explicitNullProperties?.Remove("pdfs"); }
             else if (parseNode.GetChildNode("pdfs") is { } nullNodePdfs && nullNodePdfs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pdfs = null;
             if (parseNode.GetChildNode("scrapes") is null) { _explicitNullValueScrapes = default!; _explicitNullProperties?.Remove("scrapes"); }
@@ -39,6 +41,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_javascriptReturns> JavascriptReturns { get => _explicitNullValueJavascriptReturns; set { _explicitNullValueJavascriptReturns = value; AdditionalData?.Remove("javascriptReturns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("javascriptReturns"); else _explicitNullProperties?.Remove("javascriptReturns"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_javascriptReturns> _explicitNullValueJavascriptReturns = default!;
+#endif
+        /// <summary>Per-action execution metadata in the same order as the requested actions.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes>? Outcomes { get => _explicitNullValueOutcomes; set { _explicitNullValueOutcomes = value; AdditionalData?.Remove("outcomes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcomes"); else _explicitNullProperties?.Remove("outcomes"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes>? _explicitNullValueOutcomes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes> Outcomes { get => _explicitNullValueOutcomes; set { _explicitNullValueOutcomes = value; AdditionalData?.Remove("outcomes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcomes"); else _explicitNullProperties?.Remove("outcomes"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes> _explicitNullValueOutcomes = default!;
 #endif
         /// <summary>PDFs generated, in the same order as the pdf actions provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -93,9 +105,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "javascriptReturns", n => { JavascriptReturns = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_javascriptReturns>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_javascriptReturns.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "outcomes", n => { Outcomes = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pdfs", n => { Pdfs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "scrapes", n => { Scrapes = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_scrapes>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_scrapes.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "screenshots", n => { Screenshots = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -109,6 +122,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_javascriptReturns>("javascriptReturns", JavascriptReturns);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_outcomes>("outcomes", Outcomes);
             writer.WriteCollectionOfPrimitiveValues<string>("pdfs", Pdfs);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_actions_scrapes>("scrapes", Scrapes);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshots", Screenshots);

@@ -28,6 +28,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             else if (parseNode.GetChildNode("blockAds") is { } nullNodeBlockAds && nullNodeBlockAds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockAds = null;
             if (parseNode.GetChildNode("checkPromptInjection") is null) { _explicitNullValueCheckPromptInjection = default!; _explicitNullProperties?.Remove("checkPromptInjection"); }
             else if (parseNode.GetChildNode("checkPromptInjection") is { } nullNodeCheckPromptInjection && nullNodeCheckPromptInjection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckPromptInjection = null;
+            if (parseNode.GetChildNode("colorScheme") is null) { _explicitNullValueColorScheme = default!; _explicitNullProperties?.Remove("colorScheme"); }
+            else if (parseNode.GetChildNode("colorScheme") is { } nullNodeColorScheme && nullNodeColorScheme.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ColorScheme = null;
+            if (parseNode.GetChildNode("dismissCookies") is null) { _explicitNullValueDismissCookies = default!; _explicitNullProperties?.Remove("dismissCookies"); }
+            else if (parseNode.GetChildNode("dismissCookies") is { } nullNodeDismissCookies && nullNodeDismissCookies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DismissCookies = null;
+            if (parseNode.GetChildNode("dismissPopups") is null) { _explicitNullValueDismissPopups = default!; _explicitNullProperties?.Remove("dismissPopups"); }
+            else if (parseNode.GetChildNode("dismissPopups") is { } nullNodeDismissPopups && nullNodeDismissPopups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DismissPopups = null;
             if (parseNode.GetChildNode("domainTools") is null) { _explicitNullValueDomainTools = default!; _explicitNullProperties?.Remove("domainTools"); }
             else if (parseNode.GetChildNode("domainTools") is { } nullNodeDomainTools && nullNodeDomainTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainTools = null;
             if (parseNode.GetChildNode("excludeTags") is null) { _explicitNullValueExcludeTags = default!; _explicitNullProperties?.Remove("excludeTags"); }
@@ -36,6 +42,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             else if (parseNode.GetChildNode("formats") is { } nullNodeFormats && nullNodeFormats.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Formats = null;
             if (parseNode.GetChildNode("headers") is null) { _explicitNullValueHeaders = default!; _explicitNullProperties?.Remove("headers"); }
             else if (parseNode.GetChildNode("headers") is { } nullNodeHeaders && nullNodeHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Headers = null;
+            if (parseNode.GetChildNode("includeFrames") is null) { _explicitNullValueIncludeFrames = default!; _explicitNullProperties?.Remove("includeFrames"); }
+            else if (parseNode.GetChildNode("includeFrames") is { } nullNodeIncludeFrames && nullNodeIncludeFrames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeFrames = null;
             if (parseNode.GetChildNode("includeTags") is null) { _explicitNullValueIncludeTags = default!; _explicitNullProperties?.Remove("includeTags"); }
             else if (parseNode.GetChildNode("includeTags") is { } nullNodeIncludeTags && nullNodeIncludeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeTags = null;
             if (parseNode.GetChildNode("location") is null) { _explicitNullValueLocation = default!; _explicitNullProperties?.Remove("location"); }
@@ -70,10 +78,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             else if (parseNode.GetChildNode("threatProtection") is { } nullNodeThreatProtection && nullNodeThreatProtection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ThreatProtection = null;
             if (parseNode.GetChildNode("timeout") is null) { _explicitNullValueTimeout = default!; _explicitNullProperties?.Remove("timeout"); }
             else if (parseNode.GetChildNode("timeout") is { } nullNodeTimeout && nullNodeTimeout.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Timeout = null;
+            if (parseNode.GetChildNode("timeoutBehavior") is null) { _explicitNullValueTimeoutBehavior = default!; _explicitNullProperties?.Remove("timeoutBehavior"); }
+            else if (parseNode.GetChildNode("timeoutBehavior") is { } nullNodeTimeoutBehavior && nullNodeTimeoutBehavior.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TimeoutBehavior = null;
             if (parseNode.GetChildNode("toolDetail") is null) { _explicitNullValueToolDetail = default!; _explicitNullProperties?.Remove("toolDetail"); }
             else if (parseNode.GetChildNode("toolDetail") is { } nullNodeToolDetail && nullNodeToolDetail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ToolDetail = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
+            if (parseNode.GetChildNode("viewport") is null) { _explicitNullValueViewport = default!; _explicitNullProperties?.Remove("viewport"); }
+            else if (parseNode.GetChildNode("viewport") is { } nullNodeViewport && nullNodeViewport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Viewport = null;
             if (parseNode.GetChildNode("waitFor") is null) { _explicitNullValueWaitFor = default!; _explicitNullProperties?.Remove("waitFor"); }
             else if (parseNode.GetChildNode("waitFor") is { } nullNodeWaitFor && nullNodeWaitFor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WaitFor = null;
             if (parseNode.GetChildNode("zeroDataRetention") is null) { _explicitNullValueZeroDataRetention = default!; _explicitNullProperties?.Remove("zeroDataRetention"); }
@@ -115,9 +127,18 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
         /// <summary>Enables ad-blocking and cookie popup blocking.</summary>
         public bool? BlockAds { get => _explicitNullValueBlockAds; set { _explicitNullValueBlockAds = value; AdditionalData?.Remove("blockAds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blockAds"); else _explicitNullProperties?.Remove("blockAds"); } }
         private bool? _explicitNullValueBlockAds = default!;
-        /// <summary>When enabled, scans the page content for prompt injection attempts before any LLM-backed format (such as json, summary or question) runs. Works with any format except rawBase64. If an injection is detected, the request fails with a 403 and error code SCRAPE_PROMPT_INJECTION_DETECTED. Adds 4 credits when the check runs. If the check cannot scan all of the content, the scrape continues with a warning and the check is not billed.</summary>
+        /// <summary>When enabled, scans the page content for prompt injection attempts before any LLM-backed format (such as json, summary or question) runs. Works with any format except rawBase64 alone. If an injection is detected, the request fails with a 403 and error code SCRAPE_PROMPT_INJECTION_DETECTED. Adds 4 credits when the check runs. If the check cannot scan all of the content, the scrape continues with a warning and the check is not billed.</summary>
         public bool? CheckPromptInjection { get => _explicitNullValueCheckPromptInjection; set { _explicitNullValueCheckPromptInjection = value; AdditionalData?.Remove("checkPromptInjection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkPromptInjection"); else _explicitNullProperties?.Remove("checkPromptInjection"); } }
         private bool? _explicitNullValueCheckPromptInjection = default!;
+        /// <summary>Emulate the CSS `prefers-color-scheme` media feature before page load and capture (`&quot;light&quot;` or `&quot;dark&quot;`).</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_colorScheme? ColorScheme { get => _explicitNullValueColorScheme; set { _explicitNullValueColorScheme = value; AdditionalData?.Remove("colorScheme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("colorScheme"); else _explicitNullProperties?.Remove("colorScheme"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_colorScheme? _explicitNullValueColorScheme = default!;
+        /// <summary>Attempt to dismiss cookie consent banners before running actions and capturing content.</summary>
+        public bool? DismissCookies { get => _explicitNullValueDismissCookies; set { _explicitNullValueDismissCookies = value; AdditionalData?.Remove("dismissCookies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dismissCookies"); else _explicitNullProperties?.Remove("dismissCookies"); } }
+        private bool? _explicitNullValueDismissCookies = default!;
+        /// <summary>Attempt to dismiss modal dialogs and popup overlays (such as newsletter or promo modals) before running actions and capturing content.</summary>
+        public bool? DismissPopups { get => _explicitNullValueDismissPopups; set { _explicitNullValueDismissPopups = value; AdditionalData?.Remove("dismissPopups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dismissPopups"); else _explicitNullProperties?.Remove("dismissPopups"); } }
+        private bool? _explicitNullValueDismissPopups = default!;
         /// <summary>When true on an ordinary URL scrape, `data.tools` lists tool contracts matched to the scraped page&apos;s domain (same `DiscoveredTool` shape as search). Requires the team&apos;s Alexandria access to be enabled and no zero data retention (403 otherwise). Free.</summary>
         public bool? DomainTools { get => _explicitNullValueDomainTools; set { _explicitNullValueDomainTools = value; AdditionalData?.Remove("domainTools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("domainTools"); else _explicitNullProperties?.Remove("domainTools"); } }
         private bool? _explicitNullValueDomainTools = default!;
@@ -150,6 +171,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
 #else
         public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_headers Headers { get => _explicitNullValueHeaders; set { _explicitNullValueHeaders = value; AdditionalData?.Remove("headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headers"); else _explicitNullProperties?.Remove("headers"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_headers _explicitNullValueHeaders = default!;
+#endif
+        /// <summary>Control how iframes are inlined into captured HTML and markdown. Pass `&quot;auto&quot;` to keep content-bearing iframes while filtering out ads, analytics, captchas, and widgets; `true` to inline all accessible iframes; or `false` to skip iframe inlining.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames? IncludeFrames { get => _explicitNullValueIncludeFrames; set { _explicitNullValueIncludeFrames = value; AdditionalData?.Remove("includeFrames"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeFrames"); else _explicitNullProperties?.Remove("includeFrames"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames? _explicitNullValueIncludeFrames = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames IncludeFrames { get => _explicitNullValueIncludeFrames; set { _explicitNullValueIncludeFrames = value; AdditionalData?.Remove("includeFrames"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeFrames"); else _explicitNullProperties?.Remove("includeFrames"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames _explicitNullValueIncludeFrames = default!;
 #endif
         /// <summary>Tags to include in the output.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -244,6 +275,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
         /// <summary>Timeout in milliseconds for the request. Minimum is 1000 (1 second). Default is 60000 (60 seconds). Maximum is 300000 (300 seconds).</summary>
         public int? Timeout { get => _explicitNullValueTimeout; set { _explicitNullValueTimeout = value; AdditionalData?.Remove("timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timeout"); else _explicitNullProperties?.Remove("timeout"); } }
         private int? _explicitNullValueTimeout = default!;
+        /// <summary>Controls behavior when a secondary format (such as `json`, `summary`, `highlights`, or `screenshot`) times out after base HTML/markdown was captured. `&apos;fail&apos;` returns HTTP 408; `&apos;return-partial&apos;` returns captured base content with `metadata.partial: true`, `metadata.timedOutFormats`, and a warning.</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_timeoutBehavior? TimeoutBehavior { get => _explicitNullValueTimeoutBehavior; set { _explicitNullValueTimeoutBehavior = value; AdditionalData?.Remove("timeoutBehavior"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timeoutBehavior"); else _explicitNullProperties?.Remove("timeoutBehavior"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_timeoutBehavior? _explicitNullValueTimeoutBehavior = default!;
         /// <summary>How much of each tool contract to return in `data.tools` when `domainTools` is true. `compact` returns only `provider`, `capability`, and `description`. `summary` returns the full tool entry without `options` and `response`. `full` also returns `options`, `response`, and `examples`. If you omit it, tools are returned as with `summary`.</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_toolDetail? ToolDetail { get => _explicitNullValueToolDetail; set { _explicitNullValueToolDetail = value; AdditionalData?.Remove("toolDetail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("toolDetail"); else _explicitNullProperties?.Remove("toolDetail"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_toolDetail? _explicitNullValueToolDetail = default!;
@@ -257,9 +291,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
         public string Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }
         private string _explicitNullValueUrl = default!;
 #endif
-        /// <summary>Specify a delay in milliseconds before fetching the content, allowing the page sufficient time to load. This waiting time is in addition to Firecrawl&apos;s smart wait feature.</summary>
-        public int? WaitFor { get => _explicitNullValueWaitFor; set { _explicitNullValueWaitFor = value; AdditionalData?.Remove("waitFor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitFor"); else _explicitNullProperties?.Remove("waitFor"); } }
-        private int? _explicitNullValueWaitFor = default!;
+        /// <summary>Top-level browser viewport dimensions applied to the entire scrape (layout, CSS media queries, HTML, markdown, and screenshots).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport? Viewport { get => _explicitNullValueViewport; set { _explicitNullValueViewport = value; AdditionalData?.Remove("viewport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewport"); else _explicitNullProperties?.Remove("viewport"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport? _explicitNullValueViewport = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport Viewport { get => _explicitNullValueViewport; set { _explicitNullValueViewport = value; AdditionalData?.Remove("viewport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewport"); else _explicitNullProperties?.Remove("viewport"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport _explicitNullValueViewport = default!;
+#endif
+        /// <summary>Specify either a delay in milliseconds (0–60000) or a CSS selector string (e.g. `#content`) to wait for before fetching content. Runs in addition to Firecrawl&apos;s smart wait feature.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor? WaitFor { get => _explicitNullValueWaitFor; set { _explicitNullValueWaitFor = value; AdditionalData?.Remove("waitFor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitFor"); else _explicitNullProperties?.Remove("waitFor"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor? _explicitNullValueWaitFor = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor WaitFor { get => _explicitNullValueWaitFor; set { _explicitNullValueWaitFor = value; AdditionalData?.Remove("waitFor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitFor"); else _explicitNullProperties?.Remove("waitFor"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor _explicitNullValueWaitFor = default!;
+#endif
         /// <summary>If true, this will enable zero data retention for this scrape. To enable this feature, please contact help@firecrawl.dev</summary>
         public bool? ZeroDataRetention { get => _explicitNullValueZeroDataRetention; set { _explicitNullValueZeroDataRetention = value; AdditionalData?.Remove("zeroDataRetention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zeroDataRetention"); else _explicitNullProperties?.Remove("zeroDataRetention"); } }
         private bool? _explicitNullValueZeroDataRetention = default!;
@@ -282,7 +333,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             SkipTlsVerification = false;
             StoreInCache = true;
             Timeout = 60000;
-            WaitFor = 0;
+            TimeoutBehavior = global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_timeoutBehavior.Fail;
             ZeroDataRetention = false;
         }
         /// <summary>
@@ -301,17 +352,21 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(36)
             {
                 { "actions", n => { Actions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "alexandria", n => { Alexandria = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_alexandria>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_alexandria.CreateFromDiscriminatorValue); } },
                 { "auditMetadata", n => { AuditMetadata = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata>(global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata.CreateFromDiscriminatorValue); } },
                 { "blockAds", n => { BlockAds = n.GetBoolValue(); } },
                 { "checkPromptInjection", n => { CheckPromptInjection = n.GetBoolValue(); } },
+                { "colorScheme", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_colorScheme>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueColorScheme = default; _explicitNullProperties?.Remove("colorScheme"); AdditionalData["colorScheme"] = unknown; } else { ColorScheme = parsed; AdditionalData.Remove("colorScheme"); } } },
+                { "dismissCookies", n => { DismissCookies = n.GetBoolValue(); } },
+                { "dismissPopups", n => { DismissPopups = n.GetBoolValue(); } },
                 { "domainTools", n => { DomainTools = n.GetBoolValue(); } },
                 { "excludeTags", n => { ExcludeTags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "formats", n => { Formats = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.Scrape>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.Scrape.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "headers", n => { Headers = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_headers>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_headers.CreateFromDiscriminatorValue); } },
+                { "includeFrames", n => { IncludeFrames = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames.CreateFromDiscriminatorValue); } },
                 { "includeTags", n => { IncludeTags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "location", n => { Location = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_location>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_location.CreateFromDiscriminatorValue); } },
                 { "lockdown", n => { Lockdown = n.GetBoolValue(); } },
@@ -329,9 +384,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
                 { "storeInCache", n => { StoreInCache = n.GetBoolValue(); } },
                 { "threatProtection", n => { ThreatProtection = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ThreatProtectionOverride>(global::Soenneker.Firecrawl.OpenApiClient.Models.ThreatProtectionOverride.CreateFromDiscriminatorValue); } },
                 { "timeout", n => { Timeout = n.GetIntValue(); } },
+                { "timeoutBehavior", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_timeoutBehavior>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTimeoutBehavior = default; _explicitNullProperties?.Remove("timeoutBehavior"); AdditionalData["timeoutBehavior"] = unknown; } else { TimeoutBehavior = parsed; AdditionalData.Remove("timeoutBehavior"); } } },
                 { "toolDetail", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_toolDetail>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueToolDetail = default; _explicitNullProperties?.Remove("toolDetail"); AdditionalData["toolDetail"] = unknown; } else { ToolDetail = parsed; AdditionalData.Remove("toolDetail"); } } },
                 { "url", n => { Url = n.GetStringValue(); } },
-                { "waitFor", n => { WaitFor = n.GetIntValue(); } },
+                { "viewport", n => { Viewport = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport.CreateFromDiscriminatorValue); } },
+                { "waitFor", n => { WaitFor = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor>(global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor.CreateFromDiscriminatorValue); } },
                 { "zeroDataRetention", n => { ZeroDataRetention = n.GetBoolValue(); } },
             };
         }
@@ -347,10 +404,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata>("auditMetadata", AuditMetadata);
             writer.WriteBoolValue("blockAds", BlockAds);
             writer.WriteBoolValue("checkPromptInjection", CheckPromptInjection);
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_colorScheme>("colorScheme", ColorScheme);
+            writer.WriteBoolValue("dismissCookies", DismissCookies);
+            writer.WriteBoolValue("dismissPopups", DismissPopups);
             writer.WriteBoolValue("domainTools", DomainTools);
             writer.WriteCollectionOfPrimitiveValues<string>("excludeTags", ExcludeTags);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.Scrape>("formats", Formats);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_headers>("headers", Headers);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames>("includeFrames", IncludeFrames);
             writer.WriteCollectionOfPrimitiveValues<string>("includeTags", IncludeTags);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_location>("location", Location);
             writer.WriteBoolValue("lockdown", Lockdown);
@@ -368,15 +429,17 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             writer.WriteBoolValue("storeInCache", StoreInCache);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ThreatProtectionOverride>("threatProtection", ThreatProtection);
             writer.WriteIntValue("timeout", Timeout);
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_timeoutBehavior>("timeoutBehavior", TimeoutBehavior);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_toolDetail>("toolDetail", ToolDetail);
             writer.WriteStringValue("url", Url);
-            writer.WriteIntValue("waitFor", WaitFor);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody_viewport>("viewport", Viewport);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor>("waitFor", WaitFor);
             writer.WriteBoolValue("zeroDataRetention", ZeroDataRetention);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember10"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember11"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember12"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember13"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember14"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember15"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember16"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember17"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember18"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember4"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember5"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember6"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember8"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember9"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember10"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember11"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember12"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember13"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember14"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember15"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember16"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember17"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember18"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember19"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember20"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember21"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember22"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember4"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember5"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember6"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember8"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Scrape : IComposedTypeWrapper, IParsable
@@ -461,6 +524,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
 #else
             public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember18 ScrapeMember18 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember19"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember19? ScrapeMember19 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember19 ScrapeMember19 { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember2"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -468,6 +539,30 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
 #nullable restore
 #else
             public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember2 ScrapeMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember20"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember20? ScrapeMember20 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember20 ScrapeMember20 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember21"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember21? ScrapeMember21 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember21 ScrapeMember21 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember22"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember22? ScrapeMember22 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember22 ScrapeMember22 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember3"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -587,9 +682,25 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
                 {
                     return ScrapeMember18.GetFieldDeserializers();
                 }
+                else if(ScrapeMember19 != null)
+                {
+                    return ScrapeMember19.GetFieldDeserializers();
+                }
                 else if(ScrapeMember2 != null)
                 {
                     return ScrapeMember2.GetFieldDeserializers();
+                }
+                else if(ScrapeMember20 != null)
+                {
+                    return ScrapeMember20.GetFieldDeserializers();
+                }
+                else if(ScrapeMember21 != null)
+                {
+                    return ScrapeMember21.GetFieldDeserializers();
+                }
+                else if(ScrapeMember22 != null)
+                {
+                    return ScrapeMember22.GetFieldDeserializers();
                 }
                 else if(ScrapeMember3 != null)
                 {
@@ -629,7 +740,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             {
             // Empty composed wrappers serialize as JSON null.
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (ScrapeMember1 == null && ScrapeMember10 == null && ScrapeMember11 == null && ScrapeMember12 == null && ScrapeMember13 == null && ScrapeMember14 == null && ScrapeMember15 == null && ScrapeMember16 == null && ScrapeMember17 == null && ScrapeMember18 == null && ScrapeMember2 == null && ScrapeMember3 == null && ScrapeMember4 == null && ScrapeMember5 == null && ScrapeMember6 == null && ScrapeMember7 == null && ScrapeMember8 == null && ScrapeMember9 == null) { writer.WriteNullValue(null); return; }
+            if (ScrapeMember1 == null && ScrapeMember10 == null && ScrapeMember11 == null && ScrapeMember12 == null && ScrapeMember13 == null && ScrapeMember14 == null && ScrapeMember15 == null && ScrapeMember16 == null && ScrapeMember17 == null && ScrapeMember18 == null && ScrapeMember19 == null && ScrapeMember2 == null && ScrapeMember20 == null && ScrapeMember21 == null && ScrapeMember22 == null && ScrapeMember3 == null && ScrapeMember4 == null && ScrapeMember5 == null && ScrapeMember6 == null && ScrapeMember7 == null && ScrapeMember8 == null && ScrapeMember9 == null) { writer.WriteNullValue(null); return; }
 
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
                 if(ScrapeMember1 != null)
@@ -672,9 +783,25 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
                 {
                     writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember18>(null, ScrapeMember18);
                 }
+                else if(ScrapeMember19 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember19>(null, ScrapeMember19);
+                }
                 else if(ScrapeMember2 != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember2>(null, ScrapeMember2);
+                }
+                else if(ScrapeMember20 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember20>(null, ScrapeMember20);
+                }
+                else if(ScrapeMember21 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember21>(null, ScrapeMember21);
+                }
+                else if(ScrapeMember22 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember22>(null, ScrapeMember22);
                 }
                 else if(ScrapeMember3 != null)
                 {
@@ -786,6 +913,75 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
             }
         }
         /// <summary>
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ScrapePostRequestBody_includeFrames : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+            // A null union input must not initialize an object branch.
+            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
+            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames();
+
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_includeFrames();
+                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedBoolean && parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+            // Empty composed wrappers serialize as JSON null.
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (Boolean == null && String == null) { writer.WriteNullValue(null); return; }
+
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
+        }
+        /// <summary>
         /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.RedactPIIOptions"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -855,6 +1051,75 @@ namespace Soenneker.Firecrawl.OpenApiClient.Scrape
                 else if(Boolean != null)
                 {
                     writer.WriteBoolValue(null, Boolean);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ScrapePostRequestBody_waitFor : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+            // A null union input must not initialize an object branch.
+            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
+            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor();
+
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Soenneker.Firecrawl.OpenApiClient.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor();
+                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedInteger && parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+            // Empty composed wrappers serialize as JSON null.
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (Integer == null && String == null) { writer.WriteNullValue(null); return; }
+
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
                 }
             }
         }

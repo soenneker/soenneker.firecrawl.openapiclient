@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum ParseMember7_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "json")]
+        [EnumMember(Value = "emails")]
         #pragma warning disable CS1591
-        Json,
+        Emails,
         #pragma warning restore CS1591
     }
 }

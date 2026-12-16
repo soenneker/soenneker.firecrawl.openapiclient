@@ -19,16 +19,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("blocks") is null) { _explicitNullValueBlocks = default!; _explicitNullProperties?.Remove("blocks"); }
             else if (parseNode.GetChildNode("blocks") is { } nullNodeBlocks && nullNodeBlocks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Blocks = null;
+            if (parseNode.GetChildNode("emails") is null) { _explicitNullValueEmails = default!; _explicitNullProperties?.Remove("emails"); }
+            else if (parseNode.GetChildNode("emails") is { } nullNodeEmails && nullNodeEmails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Emails = null;
             if (parseNode.GetChildNode("html") is null) { _explicitNullValueHtml = default!; _explicitNullProperties?.Remove("html"); }
             else if (parseNode.GetChildNode("html") is { } nullNodeHtml && nullNodeHtml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Html = null;
             if (parseNode.GetChildNode("links") is null) { _explicitNullValueLinks = default!; _explicitNullProperties?.Remove("links"); }
             else if (parseNode.GetChildNode("links") is { } nullNodeLinks && nullNodeLinks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Links = null;
+            if (parseNode.GetChildNode("linksWithText") is null) { _explicitNullValueLinksWithText = default!; _explicitNullProperties?.Remove("linksWithText"); }
+            else if (parseNode.GetChildNode("linksWithText") is { } nullNodeLinksWithText && nullNodeLinksWithText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinksWithText = null;
             if (parseNode.GetChildNode("markdown") is null) { _explicitNullValueMarkdown = default!; _explicitNullProperties?.Remove("markdown"); }
             else if (parseNode.GetChildNode("markdown") is { } nullNodeMarkdown && nullNodeMarkdown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Markdown = null;
             if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
             else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
+            if (parseNode.GetChildNode("network") is null) { _explicitNullValueNetwork = default!; _explicitNullProperties?.Remove("network"); }
+            else if (parseNode.GetChildNode("network") is { } nullNodeNetwork && nullNodeNetwork.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Network = null;
             if (parseNode.GetChildNode("pages") is null) { _explicitNullValuePages = default!; _explicitNullProperties?.Remove("pages"); }
             else if (parseNode.GetChildNode("pages") is { } nullNodePages && nullNodePages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pages = null;
+            if (parseNode.GetChildNode("parsed") is null) { _explicitNullValueParsed = default!; _explicitNullProperties?.Remove("parsed"); }
+            else if (parseNode.GetChildNode("parsed") is { } nullNodeParsed && nullNodeParsed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parsed = null;
+            if (parseNode.GetChildNode("phoneNumbers") is null) { _explicitNullValuePhoneNumbers = default!; _explicitNullProperties?.Remove("phoneNumbers"); }
+            else if (parseNode.GetChildNode("phoneNumbers") is { } nullNodePhoneNumbers && nullNodePhoneNumbers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhoneNumbers = null;
             if (parseNode.GetChildNode("rawBase64") is null) { _explicitNullValueRawBase64 = default!; _explicitNullProperties?.Remove("rawBase64"); }
             else if (parseNode.GetChildNode("rawBase64") is { } nullNodeRawBase64 && nullNodeRawBase64.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RawBase64 = null;
             if (parseNode.GetChildNode("rawHtml") is null) { _explicitNullValueRawHtml = default!; _explicitNullProperties?.Remove("rawHtml"); }
@@ -48,6 +58,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_blocks> Blocks { get => _explicitNullValueBlocks; set { _explicitNullValueBlocks = value; AdditionalData?.Remove("blocks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blocks"); else _explicitNullProperties?.Remove("blocks"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_blocks> _explicitNullValueBlocks = default!;
+#endif
+        /// <summary>Deduplicated valid email addresses extracted from `mailto:` links and visible page text. Only present if `emails` is in `formats`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
+        private List<string>? _explicitNullValueEmails = default!;
+#nullable restore
+#else
+        public List<string> Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
+        private List<string> _explicitNullValueEmails = default!;
 #endif
         /// <summary>HTML version of the content on page if `includeHtml`  is true</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -69,6 +89,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public List<string> Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("links"); else _explicitNullProperties?.Remove("links"); } }
         private List<string> _explicitNullValueLinks = default!;
 #endif
+        /// <summary>Resolved absolute links paired with normalized anchor text labels. Only present if `{ &quot;type&quot;: &quot;links&quot;, &quot;includeText&quot;: true }` was included in `formats`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText>? LinksWithText { get => _explicitNullValueLinksWithText; set { _explicitNullValueLinksWithText = value; AdditionalData?.Remove("linksWithText"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linksWithText"); else _explicitNullProperties?.Remove("linksWithText"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText>? _explicitNullValueLinksWithText = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText> LinksWithText { get => _explicitNullValueLinksWithText; set { _explicitNullValueLinksWithText = value; AdditionalData?.Remove("linksWithText"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linksWithText"); else _explicitNullProperties?.Remove("linksWithText"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText> _explicitNullValueLinksWithText = default!;
+#endif
         /// <summary>The markdown property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +119,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_metadata Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_metadata _explicitNullValueMetadata = default!;
 #endif
+        /// <summary>Background network responses matching the `network` format `urls` patterns, in arrival order. Only present if a `network` format object was included in `formats` (returns `[]` when no requests match).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network>? Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; AdditionalData?.Remove("network"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network>? _explicitNullValueNetwork = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network> Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; AdditionalData?.Remove("network"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network> _explicitNullValueNetwork = default!;
+#endif
         /// <summary>Physical per-page markdown for PDFs. Present only when the request set the `pages` PDF parser option.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +138,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_pages> Pages { get => _explicitNullValuePages; set { _explicitNullValuePages = value; AdditionalData?.Remove("pages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages"); else _explicitNullProperties?.Remove("pages"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_pages> _explicitNullValuePages = default!;
+#endif
+        /// <summary>Structured JSON extracted deterministically by the `parse` format rules. Only present if a `parse` format object was included in `formats`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed? Parsed { get => _explicitNullValueParsed; set { _explicitNullValueParsed = value; AdditionalData?.Remove("parsed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsed"); else _explicitNullProperties?.Remove("parsed"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed? _explicitNullValueParsed = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed Parsed { get => _explicitNullValueParsed; set { _explicitNullValueParsed = value; AdditionalData?.Remove("parsed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsed"); else _explicitNullProperties?.Remove("parsed"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed _explicitNullValueParsed = default!;
+#endif
+        /// <summary>Deduplicated international and E.164 phone numbers extracted from `tel:` links and visible page text. Only present if `phoneNumbers` is in `formats`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PhoneNumbers { get => _explicitNullValuePhoneNumbers; set { _explicitNullValuePhoneNumbers = value; AdditionalData?.Remove("phoneNumbers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneNumbers"); else _explicitNullProperties?.Remove("phoneNumbers"); } }
+        private List<string>? _explicitNullValuePhoneNumbers = default!;
+#nullable restore
+#else
+        public List<string> PhoneNumbers { get => _explicitNullValuePhoneNumbers; set { _explicitNullValuePhoneNumbers = value; AdditionalData?.Remove("phoneNumbers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneNumbers"); else _explicitNullProperties?.Remove("phoneNumbers"); } }
+        private List<string> _explicitNullValuePhoneNumbers = default!;
 #endif
         /// <summary>The Base64-encoded original HTTP response body if `rawBase64` is in `formats`. A bare Base64 string, not a data URI. The MIME type is in `metadata.contentType`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -152,14 +212,19 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "blocks", n => { Blocks = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_blocks>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_blocks.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "emails", n => { Emails = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "html", n => { Html = n.GetStringValue(); } },
                 { "links", n => { Links = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "linksWithText", n => { LinksWithText = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "markdown", n => { Markdown = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_metadata>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_metadata.CreateFromDiscriminatorValue); } },
+                { "network", n => { Network = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pages", n => { Pages = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_pages>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_pages.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "parsed", n => { Parsed = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed>(global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed.CreateFromDiscriminatorValue); } },
+                { "phoneNumbers", n => { PhoneNumbers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rawBase64", n => { RawBase64 = n.GetStringValue(); } },
                 { "rawHtml", n => { RawHtml = n.GetStringValue(); } },
                 { "screenshot", n => { Screenshot = n.GetStringValue(); } },
@@ -173,11 +238,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_blocks>("blocks", Blocks);
+            writer.WriteCollectionOfPrimitiveValues<string>("emails", Emails);
             writer.WriteStringValue("html", Html);
             writer.WriteCollectionOfPrimitiveValues<string>("links", Links);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_linksWithText>("linksWithText", LinksWithText);
             writer.WriteStringValue("markdown", Markdown);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_metadata>("metadata", Metadata);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_network>("network", Network);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_pages>("pages", Pages);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.CrawlStatusResponseObj_data_parsed>("parsed", Parsed);
+            writer.WriteCollectionOfPrimitiveValues<string>("phoneNumbers", PhoneNumbers);
             writer.WriteStringValue("rawBase64", RawBase64);
             writer.WriteStringValue("rawHtml", RawHtml);
             writer.WriteStringValue("screenshot", Screenshot);

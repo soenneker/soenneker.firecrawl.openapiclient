@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum ScrapeMember12_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "branding")]
+        [EnumMember(Value = "network")]
         #pragma warning disable CS1591
-        Branding,
+        Network,
         #pragma warning restore CS1591
     }
 }

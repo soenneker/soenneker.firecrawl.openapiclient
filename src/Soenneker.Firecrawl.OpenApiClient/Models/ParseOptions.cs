@@ -250,7 +250,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember4"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember5"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember6"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember7"/>
+        /// Composed type wrapper for classes <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember10"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember2"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember3"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember4"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember5"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember6"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember7"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember8"/>, <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember9"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Parse : IComposedTypeWrapper, IParsable
@@ -262,6 +262,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #nullable restore
 #else
             public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1 ParseMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember10"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember10? ParseMember10 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember10 ParseMember10 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember2"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -311,6 +319,22 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
             public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember7 ParseMember7 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember8? ParseMember8 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember8 ParseMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember9? ParseMember9 { get; set; }
+#nullable restore
+#else
+            public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember9 ParseMember9 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -337,6 +361,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 {
                     return ParseMember1.GetFieldDeserializers();
                 }
+                else if(ParseMember10 != null)
+                {
+                    return ParseMember10.GetFieldDeserializers();
+                }
                 else if(ParseMember2 != null)
                 {
                     return ParseMember2.GetFieldDeserializers();
@@ -361,6 +389,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 {
                     return ParseMember7.GetFieldDeserializers();
                 }
+                else if(ParseMember8 != null)
+                {
+                    return ParseMember8.GetFieldDeserializers();
+                }
+                else if(ParseMember9 != null)
+                {
+                    return ParseMember9.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -371,12 +407,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             {
             // Empty composed wrappers serialize as JSON null.
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (ParseMember1 == null && ParseMember2 == null && ParseMember3 == null && ParseMember4 == null && ParseMember5 == null && ParseMember6 == null && ParseMember7 == null) { writer.WriteNullValue(null); return; }
+            if (ParseMember1 == null && ParseMember10 == null && ParseMember2 == null && ParseMember3 == null && ParseMember4 == null && ParseMember5 == null && ParseMember6 == null && ParseMember7 == null && ParseMember8 == null && ParseMember9 == null) { writer.WriteNullValue(null); return; }
 
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
                 if(ParseMember1 != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1>(null, ParseMember1);
+                }
+                else if(ParseMember10 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember10>(null, ParseMember10);
                 }
                 else if(ParseMember2 != null)
                 {
@@ -401,6 +441,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 else if(ParseMember7 != null)
                 {
                     writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember7>(null, ParseMember7);
+                }
+                else if(ParseMember8 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember8>(null, ParseMember8);
+                }
+                else if(ParseMember9 != null)
+                {
+                    writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember9>(null, ParseMember9);
                 }
             }
         }

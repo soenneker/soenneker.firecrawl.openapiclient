@@ -7,23 +7,82 @@ using System.IO;
 using System;
 namespace Soenneker.Firecrawl.OpenApiClient.Models
 {
-    /// <summary>
-    /// Extract audio (MP3) from supported video URLs, e.g. YouTube. Returns a signed GCS URL.
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class MonitorMember15 : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("compareBy") is null) { _explicitNullValueCompareBy = default!; _explicitNullProperties?.Remove("compareBy"); }
+            else if (parseNode.GetChildNode("compareBy") is { } nullNodeCompareBy && nullNodeCompareBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompareBy = null;
+            if (parseNode.GetChildNode("modes") is null) { _explicitNullValueModes = default!; _explicitNullProperties?.Remove("modes"); }
+            else if (parseNode.GetChildNode("modes") is { } nullNodeModes && nullNodeModes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Modes = null;
+            if (parseNode.GetChildNode("prompt") is null) { _explicitNullValuePrompt = default!; _explicitNullProperties?.Remove("prompt"); }
+            else if (parseNode.GetChildNode("prompt") is { } nullNodePrompt && nullNodePrompt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prompt = null;
+            if (parseNode.GetChildNode("schema") is null) { _explicitNullValueSchema = default!; _explicitNullProperties?.Remove("schema"); }
+            else if (parseNode.GetChildNode("schema") is { } nullNodeSchema && nullNodeSchema.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Schema = null;
+            if (parseNode.GetChildNode("tag") is null) { _explicitNullValueTag = default!; _explicitNullProperties?.Remove("tag"); }
+            else if (parseNode.GetChildNode("tag") is { } nullNodeTag && nullNodeTag.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tag = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Comparison signals to evaluate when determining whether a page changed. Defaults to `[&apos;content&apos;]`. When `[&apos;etag&apos;]` is requested and either scrape lacks an `ETag` header, Firecrawl falls back cleanly to content comparison.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy?>? CompareBy { get => _explicitNullValueCompareBy; set { _explicitNullValueCompareBy = value; AdditionalData?.Remove("compareBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compareBy"); else _explicitNullProperties?.Remove("compareBy"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy?>? _explicitNullValueCompareBy = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy?> CompareBy { get => _explicitNullValueCompareBy; set { _explicitNullValueCompareBy = value; AdditionalData?.Remove("compareBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compareBy"); else _explicitNullProperties?.Remove("compareBy"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy?> _explicitNullValueCompareBy = default!;
+#endif
+        /// <summary>The mode to use for change tracking. &apos;git-diff&apos; provides a detailed diff, and &apos;json&apos; compares extracted JSON data.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes?>? Modes { get => _explicitNullValueModes; set { _explicitNullValueModes = value; AdditionalData?.Remove("modes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modes"); else _explicitNullProperties?.Remove("modes"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes?>? _explicitNullValueModes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes?> Modes { get => _explicitNullValueModes; set { _explicitNullValueModes = value; AdditionalData?.Remove("modes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modes"); else _explicitNullProperties?.Remove("modes"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes?> _explicitNullValueModes = default!;
+#endif
+        /// <summary>Prompt to use for change tracking when using &apos;json&apos; mode. If not provided, the default prompt will be used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Prompt { get => _explicitNullValuePrompt; set { _explicitNullValuePrompt = value; AdditionalData?.Remove("prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt"); else _explicitNullProperties?.Remove("prompt"); } }
+        private string? _explicitNullValuePrompt = default!;
+#nullable restore
+#else
+        public string Prompt { get => _explicitNullValuePrompt; set { _explicitNullValuePrompt = value; AdditionalData?.Remove("prompt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt"); else _explicitNullProperties?.Remove("prompt"); } }
+        private string _explicitNullValuePrompt = default!;
+#endif
+        /// <summary>Schema for JSON extraction when using &apos;json&apos; mode. Defines the structure of data to extract and compare. Must conform to [JSON Schema](https://json-schema.org/).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema? Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema? _explicitNullValueSchema = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema _explicitNullValueSchema = default!;
+#endif
+        /// <summary>Tag to use for change tracking. Tags can separate change tracking history into separate &quot;branches&quot;, where change tracking with a specific tagwill only compare to scrapes made in the same tag. If not provided, the default tag (null) will be used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Tag { get => _explicitNullValueTag; set { _explicitNullValueTag = value; AdditionalData?.Remove("tag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag"); else _explicitNullProperties?.Remove("tag"); } }
+        private string? _explicitNullValueTag = default!;
+#nullable restore
+#else
+        public string Tag { get => _explicitNullValueTag; set { _explicitNullValueTag = value; AdditionalData?.Remove("tag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag"); else _explicitNullProperties?.Remove("tag"); } }
+        private string _explicitNullValueTag = default!;
+#endif
         /// <summary>The type property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_type? _explicitNullValueType = default!;
@@ -50,8 +109,13 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "compareBy", n => { CompareBy = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy>()?.AsList(); } },
+                { "modes", n => { Modes = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes>()?.AsList(); } },
+                { "prompt", n => { Prompt = n.GetStringValue(); } },
+                { "schema", n => { Schema = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema>(global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema.CreateFromDiscriminatorValue); } },
+                { "tag", n => { Tag = n.GetStringValue(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_type>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
@@ -62,6 +126,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_compareBy>("compareBy", CompareBy);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_modes>("modes", Modes);
+            writer.WriteStringValue("prompt", Prompt);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_schema>("schema", Schema);
+            writer.WriteStringValue("tag", Tag);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember15_type>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

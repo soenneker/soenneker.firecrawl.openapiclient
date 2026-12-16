@@ -8,6 +8,7 @@ using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Soenneker.Firecrawl.OpenApiClient.Agent;
 using Soenneker.Firecrawl.OpenApiClient.Batch;
+using Soenneker.Firecrawl.OpenApiClient.Browser;
 using Soenneker.Firecrawl.OpenApiClient.Crawl;
 using Soenneker.Firecrawl.OpenApiClient.Extract;
 using Soenneker.Firecrawl.OpenApiClient.Feedback;
@@ -40,6 +41,11 @@ namespace Soenneker.Firecrawl.OpenApiClient
         public global::Soenneker.Firecrawl.OpenApiClient.Batch.BatchRequestBuilder Batch
         {
             get => new global::Soenneker.Firecrawl.OpenApiClient.Batch.BatchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The browser property</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Browser.BrowserRequestBuilder Browser
+        {
+            get => new global::Soenneker.Firecrawl.OpenApiClient.Browser.BrowserRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The crawl property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Crawl.CrawlRequestBuilder Crawl

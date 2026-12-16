@@ -7,22 +7,45 @@ using System.IO;
 using System;
 namespace Soenneker.Firecrawl.OpenApiClient.Models
 {
+    /// <summary>
+    /// Extract images from the page. Plain `&quot;images&quot;` or `{ &quot;type&quot;: &quot;images&quot; }` returns `images: string[]`. Pass `detailed`, `enrich`, or `dedupe` to also receive structured `imageDetails` objects while keeping `images: string[]` backwards-compatible.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ScrapeMember7 : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("dedupe") is null) { _explicitNullValueDedupe = default!; _explicitNullProperties?.Remove("dedupe"); }
+            else if (parseNode.GetChildNode("dedupe") is { } nullNodeDedupe && nullNodeDedupe.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dedupe = null;
+            if (parseNode.GetChildNode("detailed") is null) { _explicitNullValueDetailed = default!; _explicitNullProperties?.Remove("detailed"); }
+            else if (parseNode.GetChildNode("detailed") is { } nullNodeDetailed && nullNodeDetailed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Detailed = null;
+            if (parseNode.GetChildNode("enrich") is null) { _explicitNullValueEnrich = default!; _explicitNullProperties?.Remove("enrich"); }
+            else if (parseNode.GetChildNode("enrich") is { } nullNodeEnrich && nullNodeEnrich.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enrich = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Deduplication mode. `visual` uses perceptual hashing to collapse resized or re-encoded duplicate images while keeping the highest-resolution copy.</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_dedupe? Dedupe { get => _explicitNullValueDedupe; set { _explicitNullValueDedupe = value; AdditionalData?.Remove("dedupe"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dedupe"); else _explicitNullProperties?.Remove("dedupe"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_dedupe? _explicitNullValueDedupe = default!;
+        /// <summary>When true, populates `imageDetails` with `{ url, alt }` objects (and any requested `enrich` fields). Automatically enabled when `enrich` is non-empty or when `dedupe: &quot;visual&quot;` is set without `detailed: false`.</summary>
+        public bool? Detailed { get => _explicitNullValueDetailed; set { _explicitNullValueDetailed = value; AdditionalData?.Remove("detailed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("detailed"); else _explicitNullProperties?.Remove("detailed"); } }
+        private bool? _explicitNullValueDetailed = default!;
+        /// <summary>Optional per-image enrichments to populate on `imageDetails`: `dimensions` probes pixel `width` and `height`; `classification` labels each image (`photography`, `illustration`, `logo`, `wordmark`, `icon`, `pattern`, `graphic`, or `other`); `file` re-hosts images to temporary signed URLs (24-hour expiry, disabled under `zeroDataRetention`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich?>? Enrich { get => _explicitNullValueEnrich; set { _explicitNullValueEnrich = value; AdditionalData?.Remove("enrich"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enrich"); else _explicitNullProperties?.Remove("enrich"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich?>? _explicitNullValueEnrich = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich?> Enrich { get => _explicitNullValueEnrich; set { _explicitNullValueEnrich = value; AdditionalData?.Remove("enrich"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enrich"); else _explicitNullProperties?.Remove("enrich"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich?> _explicitNullValueEnrich = default!;
+#endif
         /// <summary>The type property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_type? _explicitNullValueType = default!;
@@ -49,8 +72,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "dedupe", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_dedupe>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDedupe = default; _explicitNullProperties?.Remove("dedupe"); AdditionalData["dedupe"] = unknown; } else { Dedupe = parsed; AdditionalData.Remove("dedupe"); } } },
+                { "detailed", n => { Detailed = n.GetBoolValue(); } },
+                { "enrich", n => { Enrich = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich>()?.AsList(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_type>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
@@ -61,6 +87,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_dedupe>("dedupe", Dedupe);
+            writer.WriteBoolValue("detailed", Detailed);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_enrich>("enrich", Enrich);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeMember7_type>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

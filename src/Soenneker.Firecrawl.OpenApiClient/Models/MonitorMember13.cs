@@ -17,21 +17,80 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("clip") is null) { _explicitNullValueClip = default!; _explicitNullProperties?.Remove("clip"); }
+            else if (parseNode.GetChildNode("clip") is { } nullNodeClip && nullNodeClip.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Clip = null;
+            if (parseNode.GetChildNode("format") is null) { _explicitNullValueFormat = default!; _explicitNullProperties?.Remove("format"); }
+            else if (parseNode.GetChildNode("format") is { } nullNodeFormat && nullNodeFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Format = null;
+            if (parseNode.GetChildNode("fullPage") is null) { _explicitNullValueFullPage = default!; _explicitNullProperties?.Remove("fullPage"); }
+            else if (parseNode.GetChildNode("fullPage") is { } nullNodeFullPage && nullNodeFullPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FullPage = null;
+            if (parseNode.GetChildNode("quality") is null) { _explicitNullValueQuality = default!; _explicitNullProperties?.Remove("quality"); }
+            else if (parseNode.GetChildNode("quality") is { } nullNodeQuality && nullNodeQuality.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Quality = null;
+            if (parseNode.GetChildNode("selector") is null) { _explicitNullValueSelector = default!; _explicitNullProperties?.Remove("selector"); }
+            else if (parseNode.GetChildNode("selector") is { } nullNodeSelector && nullNodeSelector.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Selector = null;
+            if (parseNode.GetChildNode("settleAnimations") is null) { _explicitNullValueSettleAnimations = default!; _explicitNullProperties?.Remove("settleAnimations"); }
+            else if (parseNode.GetChildNode("settleAnimations") is { } nullNodeSettleAnimations && nullNodeSettleAnimations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SettleAnimations = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
+            if (parseNode.GetChildNode("viewport") is null) { _explicitNullValueViewport = default!; _explicitNullProperties?.Remove("viewport"); }
+            else if (parseNode.GetChildNode("viewport") is { } nullNodeViewport && nullNodeViewport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Viewport = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Pixel rectangle from the document origin to capture (area capped at 40 megapixels). Cannot be combined with `fullPage: true` or `selector`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip? Clip { get => _explicitNullValueClip; set { _explicitNullValueClip = value; AdditionalData?.Remove("clip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("clip"); else _explicitNullProperties?.Remove("clip"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip? _explicitNullValueClip = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip Clip { get => _explicitNullValueClip; set { _explicitNullValueClip = value; AdditionalData?.Remove("clip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("clip"); else _explicitNullProperties?.Remove("clip"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip _explicitNullValueClip = default!;
+#endif
+        /// <summary>Output image format (`png`, `jpeg`, or `webp`). Defaults to `png` (or `jpeg` if `quality` is set without `format`).</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_format? Format { get => _explicitNullValueFormat; set { _explicitNullValueFormat = value; AdditionalData?.Remove("format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("format"); else _explicitNullProperties?.Remove("format"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_format? _explicitNullValueFormat = default!;
+        /// <summary>Whether to capture a full-page screenshot (ignores viewport.height) or limit to the current viewport. Cannot be combined with `selector` or `clip`.</summary>
+        public bool? FullPage { get => _explicitNullValueFullPage; set { _explicitNullValueFullPage = value; AdditionalData?.Remove("fullPage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fullPage"); else _explicitNullProperties?.Remove("fullPage"); } }
+        private bool? _explicitNullValueFullPage = default!;
+        /// <summary>The quality of the screenshot, from 1 to 100. Applies to `jpeg` and `webp` formats (when `format` is omitted and `quality` is set, outputs JPEG).</summary>
+        public int? Quality { get => _explicitNullValueQuality; set { _explicitNullValueQuality = value; AdditionalData?.Remove("quality"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("quality"); else _explicitNullProperties?.Remove("quality"); } }
+        private int? _explicitNullValueQuality = default!;
+        /// <summary>CSS selector matching a single visible element to capture. Returns an error if no element matches, or if the element is hidden or out of bounds. Cannot be combined with `fullPage: true` or `clip`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private string? _explicitNullValueSelector = default!;
+#nullable restore
+#else
+        public string Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private string _explicitNullValueSelector = default!;
+#endif
+        /// <summary>Whether to fast-forward and settle CSS animations before capturing. Set to `false` to capture immediately without playing animations.</summary>
+        public bool? SettleAnimations { get => _explicitNullValueSettleAnimations; set { _explicitNullValueSettleAnimations = value; AdditionalData?.Remove("settleAnimations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settleAnimations"); else _explicitNullProperties?.Remove("settleAnimations"); } }
+        private bool? _explicitNullValueSettleAnimations = default!;
         /// <summary>The type property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_type? _explicitNullValueType = default!;
+        /// <summary>The viewport property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport? Viewport { get => _explicitNullValueViewport; set { _explicitNullValueViewport = value; AdditionalData?.Remove("viewport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewport"); else _explicitNullProperties?.Remove("viewport"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport? _explicitNullValueViewport = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport Viewport { get => _explicitNullValueViewport; set { _explicitNullValueViewport = value; AdditionalData?.Remove("viewport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewport"); else _explicitNullProperties?.Remove("viewport"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport _explicitNullValueViewport = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13"/> and sets the default values.
         /// </summary>
         public MonitorMember13()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_format.Png;
+            FullPage = false;
+            SettleAnimations = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,9 +108,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "clip", n => { Clip = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip>(global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip.CreateFromDiscriminatorValue); } },
+                { "format", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_format>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFormat = default; _explicitNullProperties?.Remove("format"); AdditionalData["format"] = unknown; } else { Format = parsed; AdditionalData.Remove("format"); } } },
+                { "fullPage", n => { FullPage = n.GetBoolValue(); } },
+                { "quality", n => { Quality = n.GetIntValue(); } },
+                { "selector", n => { Selector = n.GetStringValue(); } },
+                { "settleAnimations", n => { SettleAnimations = n.GetBoolValue(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_type>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "viewport", n => { Viewport = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport>(global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -61,7 +127,14 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_clip>("clip", Clip);
+            writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_format>("format", Format);
+            writer.WriteBoolValue("fullPage", FullPage);
+            writer.WriteIntValue("quality", Quality);
+            writer.WriteStringValue("selector", Selector);
+            writer.WriteBoolValue("settleAnimations", SettleAnimations);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_type>("type", Type);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorMember13_viewport>("viewport", Viewport);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

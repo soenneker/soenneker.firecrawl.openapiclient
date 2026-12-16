@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum MonitorMember11_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "changeTracking")]
+        [EnumMember(Value = "attributes")]
         #pragma warning disable CS1591
-        ChangeTracking,
+        Attributes,
         #pragma warning restore CS1591
     }
 }

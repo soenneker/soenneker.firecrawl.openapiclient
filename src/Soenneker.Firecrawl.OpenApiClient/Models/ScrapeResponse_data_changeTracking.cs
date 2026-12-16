@@ -20,6 +20,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("changeStatus") is null) { _explicitNullValueChangeStatus = default!; _explicitNullProperties?.Remove("changeStatus"); }
             else if (parseNode.GetChildNode("changeStatus") is { } nullNodeChangeStatus && nullNodeChangeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangeStatus = null;
+            if (parseNode.GetChildNode("checks") is null) { _explicitNullValueChecks = default!; _explicitNullProperties?.Remove("checks"); }
+            else if (parseNode.GetChildNode("checks") is { } nullNodeChecks && nullNodeChecks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Checks = null;
+            if (parseNode.GetChildNode("contentHash") is null) { _explicitNullValueContentHash = default!; _explicitNullProperties?.Remove("contentHash"); }
+            else if (parseNode.GetChildNode("contentHash") is { } nullNodeContentHash && nullNodeContentHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContentHash = null;
             if (parseNode.GetChildNode("diff") is null) { _explicitNullValueDiff = default!; _explicitNullProperties?.Remove("diff"); }
             else if (parseNode.GetChildNode("diff") is { } nullNodeDiff && nullNodeDiff.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Diff = null;
             if (parseNode.GetChildNode("json") is null) { _explicitNullValueJson = default!; _explicitNullProperties?.Remove("json"); }
@@ -35,6 +39,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <summary>The result of the comparison between the two page versions. &apos;new&apos; means this page did not exist before, &apos;same&apos; means content has not changed, &apos;changed&apos; means content has changed, &apos;removed&apos; means the page was removed.</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_changeStatus? ChangeStatus { get => _explicitNullValueChangeStatus; set { _explicitNullValueChangeStatus = value; AdditionalData?.Remove("changeStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeStatus"); else _explicitNullProperties?.Remove("changeStatus"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_changeStatus? _explicitNullValueChangeStatus = default!;
+        /// <summary>Per-signal comparison results against the previous scrape.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks? Checks { get => _explicitNullValueChecks; set { _explicitNullValueChecks = value; AdditionalData?.Remove("checks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checks"); else _explicitNullProperties?.Remove("checks"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks? _explicitNullValueChecks = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks Checks { get => _explicitNullValueChecks; set { _explicitNullValueChecks = value; AdditionalData?.Remove("checks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checks"); else _explicitNullProperties?.Remove("checks"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks _explicitNullValueChecks = default!;
+#endif
+        /// <summary>SHA-256 hex digest of the normalized markdown content.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ContentHash { get => _explicitNullValueContentHash; set { _explicitNullValueContentHash = value; AdditionalData?.Remove("contentHash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contentHash"); else _explicitNullProperties?.Remove("contentHash"); } }
+        private string? _explicitNullValueContentHash = default!;
+#nullable restore
+#else
+        public string ContentHash { get => _explicitNullValueContentHash; set { _explicitNullValueContentHash = value; AdditionalData?.Remove("contentHash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contentHash"); else _explicitNullProperties?.Remove("contentHash"); } }
+        private string _explicitNullValueContentHash = default!;
+#endif
         /// <summary>Git-style diff of changes when using &apos;git-diff&apos; mode. Only present when the mode is set to &apos;git-diff&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,9 +108,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "changeStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_changeStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueChangeStatus = default; _explicitNullProperties?.Remove("changeStatus"); AdditionalData["changeStatus"] = unknown; } else { ChangeStatus = parsed; AdditionalData.Remove("changeStatus"); } } },
+                { "checks", n => { Checks = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks.CreateFromDiscriminatorValue); } },
+                { "contentHash", n => { ContentHash = n.GetStringValue(); } },
                 { "diff", n => { Diff = n.GetStringValue(); } },
                 { "json", n => { Json = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_json>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_json.CreateFromDiscriminatorValue); } },
                 { "previousScrapeAt", n => { PreviousScrapeAt = n.GetDateTimeOffsetValue(); } },
@@ -101,6 +127,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_changeStatus>("changeStatus", ChangeStatus);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_checks>("checks", Checks);
+            writer.WriteStringValue("contentHash", ContentHash);
             writer.WriteStringValue("diff", Diff);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_changeTracking_json>("json", Json);
             writer.WriteDateTimeOffsetValue("previousScrapeAt", PreviousScrapeAt);

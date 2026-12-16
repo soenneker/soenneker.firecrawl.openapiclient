@@ -17,12 +17,34 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("includeImages") is null) { _explicitNullValueIncludeImages = default!; _explicitNullProperties?.Remove("includeImages"); }
+            else if (parseNode.GetChildNode("includeImages") is { } nullNodeIncludeImages && nullNodeIncludeImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeImages = null;
+            if (parseNode.GetChildNode("includeLinks") is null) { _explicitNullValueIncludeLinks = default!; _explicitNullProperties?.Remove("includeLinks"); }
+            else if (parseNode.GetChildNode("includeLinks") is { } nullNodeIncludeLinks && nullNodeIncludeLinks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeLinks = null;
+            if (parseNode.GetChildNode("sourcePreference") is null) { _explicitNullValueSourcePreference = default!; _explicitNullProperties?.Remove("sourcePreference"); }
+            else if (parseNode.GetChildNode("sourcePreference") is { } nullNodeSourcePreference && nullNodeSourcePreference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourcePreference = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether to include Markdown image references in the output. When false, image references are omitted.</summary>
+        public bool? IncludeImages { get => _explicitNullValueIncludeImages; set { _explicitNullValueIncludeImages = value; AdditionalData?.Remove("includeImages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeImages"); else _explicitNullProperties?.Remove("includeImages"); } }
+        private bool? _explicitNullValueIncludeImages = default!;
+        /// <summary>Whether to include link destinations in Markdown output. When false, link URLs are stripped while visible link text is preserved.</summary>
+        public bool? IncludeLinks { get => _explicitNullValueIncludeLinks; set { _explicitNullValueIncludeLinks = value; AdditionalData?.Remove("includeLinks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeLinks"); else _explicitNullProperties?.Remove("includeLinks"); } }
+        private bool? _explicitNullValueIncludeLinks = default!;
+        /// <summary>Ordered preference for how Markdown is produced. Placing &quot;markdown-direct&quot; first negotiates published Markdown via Accept: text/markdown. When set to [&quot;markdown-direct&quot;] alone and the site does not publish Markdown, the request returns HTTP 422 with SCRAPE_MARKDOWN_NOT_AVAILABLE.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference?>? SourcePreference { get => _explicitNullValueSourcePreference; set { _explicitNullValueSourcePreference = value; AdditionalData?.Remove("sourcePreference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourcePreference"); else _explicitNullProperties?.Remove("sourcePreference"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference?>? _explicitNullValueSourcePreference = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference?> SourcePreference { get => _explicitNullValueSourcePreference; set { _explicitNullValueSourcePreference = value; AdditionalData?.Remove("sourcePreference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourcePreference"); else _explicitNullProperties?.Remove("sourcePreference"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference?> _explicitNullValueSourcePreference = default!;
+#endif
         /// <summary>The type property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_type? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_type? _explicitNullValueType = default!;
@@ -32,6 +54,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public ParseMember1()
         {
             AdditionalData = new Dictionary<string, object>();
+            IncludeImages = true;
+            IncludeLinks = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,8 +73,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "includeImages", n => { IncludeImages = n.GetBoolValue(); } },
+                { "includeLinks", n => { IncludeLinks = n.GetBoolValue(); } },
+                { "sourcePreference", n => { SourcePreference = n.GetCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference>()?.AsList(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_type>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
             };
         }
@@ -61,6 +88,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("includeImages", IncludeImages);
+            writer.WriteBoolValue("includeLinks", IncludeLinks);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_sourcePreference>("sourcePreference", SourcePreference);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseMember1_type>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum MonitorMember14_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "menu")]
+        [EnumMember(Value = "json")]
         #pragma warning disable CS1591
-        Menu,
+        Json,
         #pragma warning restore CS1591
     }
 }

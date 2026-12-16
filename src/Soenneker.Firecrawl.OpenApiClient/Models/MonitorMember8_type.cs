@@ -8,9 +8,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
     public enum MonitorMember8_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "attributes")]
+        [EnumMember(Value = "emails")]
         #pragma warning disable CS1591
-        Attributes,
+        Emails,
         #pragma warning restore CS1591
     }
 }
