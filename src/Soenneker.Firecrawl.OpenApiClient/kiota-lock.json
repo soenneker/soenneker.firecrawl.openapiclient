@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "D0B31CECE87FA9C7918F37A448B7EB49D78A4C618B3B3CD23F3D903AF72138B2E4777134FCCB01017D4BD580F8ECC85911B4A50E43AC5DD0C2B685F32911C412",
+  "descriptionHash": "532AC42781796B9EBF439636045CB254FD862B0BA4CA54E87A9664FFFDDABA1E8EE20A18EE56BEA1032206422F80FB809F51E4C0EA24841B6283C64EE46C75BF",
   "descriptionLocation": "../../openapi.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "FirecrawlOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Firecrawl.OpenApiClient",

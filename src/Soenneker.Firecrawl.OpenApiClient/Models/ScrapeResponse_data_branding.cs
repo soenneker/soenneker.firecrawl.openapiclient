@@ -36,10 +36,18 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             else if (parseNode.GetChildNode("images") is { } nullNodeImages && nullNodeImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Images = null;
             if (parseNode.GetChildNode("layout") is null) { _explicitNullValueLayout = default!; _explicitNullProperties?.Remove("layout"); }
             else if (parseNode.GetChildNode("layout") is { } nullNodeLayout && nullNodeLayout.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Layout = null;
+            if (parseNode.GetChildNode("links") is null) { _explicitNullValueLinks = default!; _explicitNullProperties?.Remove("links"); }
+            else if (parseNode.GetChildNode("links") is { } nullNodeLinks && nullNodeLinks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Links = null;
             if (parseNode.GetChildNode("logo") is null) { _explicitNullValueLogo = default!; _explicitNullProperties?.Remove("logo"); }
             else if (parseNode.GetChildNode("logo") is { } nullNodeLogo && nullNodeLogo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Logo = null;
+            if (parseNode.GetChildNode("logos") is null) { _explicitNullValueLogos = default!; _explicitNullProperties?.Remove("logos"); }
+            else if (parseNode.GetChildNode("logos") is { } nullNodeLogos && nullNodeLogos.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Logos = null;
             if (parseNode.GetChildNode("personality") is null) { _explicitNullValuePersonality = default!; _explicitNullProperties?.Remove("personality"); }
             else if (parseNode.GetChildNode("personality") is { } nullNodePersonality && nullNodePersonality.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Personality = null;
+            if (parseNode.GetChildNode("shadows") is null) { _explicitNullValueShadows = default!; _explicitNullProperties?.Remove("shadows"); }
+            else if (parseNode.GetChildNode("shadows") is { } nullNodeShadows && nullNodeShadows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Shadows = null;
+            if (parseNode.GetChildNode("socials") is null) { _explicitNullValueSocials = default!; _explicitNullProperties?.Remove("socials"); }
+            else if (parseNode.GetChildNode("socials") is { } nullNodeSocials && nullNodeSocials.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Socials = null;
             if (parseNode.GetChildNode("spacing") is null) { _explicitNullValueSpacing = default!; _explicitNullProperties?.Remove("spacing"); }
             else if (parseNode.GetChildNode("spacing") is { } nullNodeSpacing && nullNodeSpacing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Spacing = null;
             if (parseNode.GetChildNode("typography") is null) { _explicitNullValueTypography = default!; _explicitNullProperties?.Remove("typography"); }
@@ -131,6 +139,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout Layout { get => _explicitNullValueLayout; set { _explicitNullValueLayout = value; AdditionalData?.Remove("layout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("layout"); else _explicitNullProperties?.Remove("layout"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout _explicitNullValueLayout = default!;
 #endif
+        /// <summary>Key same-site navigation URLs detected on the page.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links? Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("links"); else _explicitNullProperties?.Remove("links"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links? _explicitNullValueLinks = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("links"); else _explicitNullProperties?.Remove("links"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links _explicitNullValueLinks = default!;
+#endif
         /// <summary>URL of the primary logo. Can be a `data:` URI when the logo is an inline SVG.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,6 +159,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public string Logo { get => _explicitNullValueLogo; set { _explicitNullValueLogo = value; AdditionalData?.Remove("logo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logo"); else _explicitNullProperties?.Remove("logo"); } }
         private string _explicitNullValueLogo = default!;
 #endif
+        /// <summary>Deduplicated brand logos and high-confidence icons, including light and dark theme variants, ordered best candidates first.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos>? Logos { get => _explicitNullValueLogos; set { _explicitNullValueLogos = value; AdditionalData?.Remove("logos"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logos"); else _explicitNullProperties?.Remove("logos"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos>? _explicitNullValueLogos = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos> Logos { get => _explicitNullValueLogos; set { _explicitNullValueLogos = value; AdditionalData?.Remove("logos"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logos"); else _explicitNullProperties?.Remove("logos"); } }
+        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos> _explicitNullValueLogos = default!;
+#endif
         /// <summary>Brand personality traits (tone, energy, target audience).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -150,6 +178,26 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_personality Personality { get => _explicitNullValuePersonality; set { _explicitNullValuePersonality = value; AdditionalData?.Remove("personality"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personality"); else _explicitNullProperties?.Remove("personality"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_personality _explicitNullValuePersonality = default!;
+#endif
+        /// <summary>Normalized CSS box-shadow scale bucketed by visual elevation (`sm`, `md`, `lg`, `xl`) plus inset shadows (`inner`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows? Shadows { get => _explicitNullValueShadows; set { _explicitNullValueShadows = value; AdditionalData?.Remove("shadows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shadows"); else _explicitNullProperties?.Remove("shadows"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows? _explicitNullValueShadows = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows Shadows { get => _explicitNullValueShadows; set { _explicitNullValueShadows = value; AdditionalData?.Remove("shadows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shadows"); else _explicitNullProperties?.Remove("shadows"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows _explicitNullValueShadows = default!;
+#endif
+        /// <summary>Canonical on-page social and community profile URLs keyed by platform (for example `x`, `linkedin`, `github`, `youtube`, `instagram`, `discord`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials? Socials { get => _explicitNullValueSocials; set { _explicitNullValueSocials = value; AdditionalData?.Remove("socials"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("socials"); else _explicitNullProperties?.Remove("socials"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials? _explicitNullValueSocials = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials Socials { get => _explicitNullValueSocials; set { _explicitNullValueSocials = value; AdditionalData?.Remove("socials"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("socials"); else _explicitNullProperties?.Remove("socials"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials _explicitNullValueSocials = default!;
 #endif
         /// <summary>Spacing and layout information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -194,7 +242,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "animations", n => { Animations = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_animations.CreateFromDiscriminatorValue); } },
                 { "brandName", n => { BrandName = n.GetStringValue(); } },
@@ -205,8 +253,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 { "icons", n => { Icons = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_icons>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_icons.CreateFromDiscriminatorValue); } },
                 { "images", n => { Images = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_images>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_images.CreateFromDiscriminatorValue); } },
                 { "layout", n => { Layout = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout.CreateFromDiscriminatorValue); } },
+                { "links", n => { Links = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links.CreateFromDiscriminatorValue); } },
                 { "logo", n => { Logo = n.GetStringValue(); } },
+                { "logos", n => { Logos = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "personality", n => { Personality = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_personality>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_personality.CreateFromDiscriminatorValue); } },
+                { "shadows", n => { Shadows = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows.CreateFromDiscriminatorValue); } },
+                { "socials", n => { Socials = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials.CreateFromDiscriminatorValue); } },
                 { "spacing", n => { Spacing = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_spacing>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_spacing.CreateFromDiscriminatorValue); } },
                 { "typography", n => { Typography = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_typography>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_typography.CreateFromDiscriminatorValue); } },
             };
@@ -227,8 +279,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_icons>("icons", Icons);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_images>("images", Images);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_layout>("layout", Layout);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_links>("links", Links);
             writer.WriteStringValue("logo", Logo);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_logos>("logos", Logos);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_personality>("personality", Personality);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_shadows>("shadows", Shadows);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_socials>("socials", Socials);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_spacing>("spacing", Spacing);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_typography>("typography", Typography);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

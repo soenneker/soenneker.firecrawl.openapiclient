@@ -26,6 +26,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             else if (parseNode.GetChildNode("h2") is { } nullNodeH2 && nullNodeH2.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) H2 = null;
             if (parseNode.GetChildNode("h3") is null) { _explicitNullValueH3 = default!; _explicitNullProperties?.Remove("h3"); }
             else if (parseNode.GetChildNode("h3") is { } nullNodeH3 && nullNodeH3.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) H3 = null;
+            if (parseNode.GetChildNode("h4") is null) { _explicitNullValueH4 = default!; _explicitNullProperties?.Remove("h4"); }
+            else if (parseNode.GetChildNode("h4") is { } nullNodeH4 && nullNodeH4.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) H4 = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -70,6 +72,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public string H3 { get => _explicitNullValueH3; set { _explicitNullValueH3 = value; AdditionalData?.Remove("h3"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("h3"); else _explicitNullProperties?.Remove("h3"); } }
         private string _explicitNullValueH3 = default!;
 #endif
+        /// <summary>The h4 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? H4 { get => _explicitNullValueH4; set { _explicitNullValueH4 = value; AdditionalData?.Remove("h4"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("h4"); else _explicitNullProperties?.Remove("h4"); } }
+        private string? _explicitNullValueH4 = default!;
+#nullable restore
+#else
+        public string H4 { get => _explicitNullValueH4; set { _explicitNullValueH4 = value; AdditionalData?.Remove("h4"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("h4"); else _explicitNullProperties?.Remove("h4"); } }
+        private string _explicitNullValueH4 = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeResponse_data_branding_typography_fontSizes"/> and sets the default values.
         /// </summary>
@@ -93,12 +105,13 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "h1", n => { H1 = n.GetStringValue(); } },
                 { "h2", n => { H2 = n.GetStringValue(); } },
                 { "h3", n => { H3 = n.GetStringValue(); } },
+                { "h4", n => { H4 = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -112,6 +125,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             writer.WriteStringValue("h1", H1);
             writer.WriteStringValue("h2", H2);
             writer.WriteStringValue("h3", H3);
+            writer.WriteStringValue("h4", H4);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
