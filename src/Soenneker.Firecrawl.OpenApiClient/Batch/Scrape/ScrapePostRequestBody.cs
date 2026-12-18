@@ -86,6 +86,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
             else if (parseNode.GetChildNode("viewport") is { } nullNodeViewport && nullNodeViewport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Viewport = null;
             if (parseNode.GetChildNode("waitFor") is null) { _explicitNullValueWaitFor = default!; _explicitNullProperties?.Remove("waitFor"); }
             else if (parseNode.GetChildNode("waitFor") is { } nullNodeWaitFor && nullNodeWaitFor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WaitFor = null;
+            if (parseNode.GetChildNode("webBotAuth") is null) { _explicitNullValueWebBotAuth = default!; _explicitNullProperties?.Remove("webBotAuth"); }
+            else if (parseNode.GetChildNode("webBotAuth") is { } nullNodeWebBotAuth && nullNodeWebBotAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebBotAuth = null;
             if (parseNode.GetChildNode("webhook") is null) { _explicitNullValueWebhook = default!; _explicitNullProperties?.Remove("webhook"); }
             else if (parseNode.GetChildNode("webhook") is { } nullNodeWebhook && nullNodeWebhook.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Webhook = null;
             if (parseNode.GetChildNode("zeroDataRetention") is null) { _explicitNullValueZeroDataRetention = default!; _explicitNullProperties?.Remove("zeroDataRetention"); }
@@ -301,6 +303,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
         public global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor WaitFor { get => _explicitNullValueWaitFor; set { _explicitNullValueWaitFor = value; AdditionalData?.Remove("waitFor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitFor"); else _explicitNullProperties?.Remove("waitFor"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor _explicitNullValueWaitFor = default!;
 #endif
+        /// <summary>Opt in to Web Bot Auth (RFC 9421 Ed25519 HTTP Message Signatures) for this scrape. Signs outbound requests with Signature-Agent, Signature-Input, and Signature headers verifiable via https://api.firecrawl.dev/.well-known/http-message-signatures-directory, identifies as FirecrawlAgent/1.0, enforces robots.txt compliance, and disables cache reuse and storage (maxAge=0, storeInCache=false). Incompatible with lockdown and stealth or enhanced proxies; proxy &quot;auto&quot; is normalized to &quot;basic&quot;.</summary>
+        public bool? WebBotAuth { get => _explicitNullValueWebBotAuth; set { _explicitNullValueWebBotAuth = value; AdditionalData?.Remove("webBotAuth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webBotAuth"); else _explicitNullProperties?.Remove("webBotAuth"); } }
+        private bool? _explicitNullValueWebBotAuth = default!;
         /// <summary>A webhook specification object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -334,6 +339,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
             StoreInCache = true;
             Timeout = 60000;
             TimeoutBehavior = global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_timeoutBehavior.Fail;
+            WebBotAuth = false;
             ZeroDataRetention = false;
         }
         /// <summary>
@@ -352,7 +358,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(36)
+            return new Dictionary<string, Action<IParseNode>>(37)
             {
                 { "actions", n => { Actions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "auditMetadata", n => { AuditMetadata = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata>(global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata.CreateFromDiscriminatorValue); } },
@@ -388,6 +394,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
                 { "urls", n => { Urls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "viewport", n => { Viewport = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_viewport>(global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_viewport.CreateFromDiscriminatorValue); } },
                 { "waitFor", n => { WaitFor = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor>(global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor.CreateFromDiscriminatorValue); } },
+                { "webBotAuth", n => { WebBotAuth = n.GetBoolValue(); } },
                 { "webhook", n => { Webhook = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_webhook>(global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_webhook.CreateFromDiscriminatorValue); } },
                 { "zeroDataRetention", n => { ZeroDataRetention = n.GetBoolValue(); } },
             };
@@ -433,6 +440,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Batch.Scrape
             writer.WriteCollectionOfPrimitiveValues<string>("urls", Urls);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_viewport>("viewport", Viewport);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody.ScrapePostRequestBody_waitFor>("waitFor", WaitFor);
+            writer.WriteBoolValue("webBotAuth", WebBotAuth);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Batch.Scrape.ScrapePostRequestBody_webhook>("webhook", Webhook);
             writer.WriteBoolValue("zeroDataRetention", ZeroDataRetention);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

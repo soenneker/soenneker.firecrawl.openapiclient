@@ -24,5 +24,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         #pragma warning disable CS1591
         Map,
         #pragma warning restore CS1591
+        [EnumMember(Value = "jobs")]
+        #pragma warning disable CS1591
+        Jobs,
+        #pragma warning restore CS1591
     }
 }

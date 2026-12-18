@@ -79,6 +79,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             else if (parseNode.GetChildNode("viewport") is { } nullNodeViewport && nullNodeViewport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Viewport = null;
             if (parseNode.GetChildNode("waitFor") is null) { _explicitNullValueWaitFor = default!; _explicitNullProperties?.Remove("waitFor"); }
             else if (parseNode.GetChildNode("waitFor") is { } nullNodeWaitFor && nullNodeWaitFor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WaitFor = null;
+            if (parseNode.GetChildNode("webBotAuth") is null) { _explicitNullValueWebBotAuth = default!; _explicitNullProperties?.Remove("webBotAuth"); }
+            else if (parseNode.GetChildNode("webBotAuth") is { } nullNodeWebBotAuth && nullNodeWebBotAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebBotAuth = null;
         }
 
         /// <summary>Actions to perform on the page before grabbing the content</summary>
@@ -274,6 +276,9 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode WaitFor { get => _explicitNullValueWaitFor; set { _explicitNullValueWaitFor = value; AdditionalData?.Remove("waitFor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("waitFor"); else _explicitNullProperties?.Remove("waitFor"); } }
         private global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode _explicitNullValueWaitFor = default!;
 #endif
+        /// <summary>Opt in to Web Bot Auth (RFC 9421 Ed25519 HTTP Message Signatures) for this scrape. Signs outbound requests with Signature-Agent, Signature-Input, and Signature headers verifiable via https://api.firecrawl.dev/.well-known/http-message-signatures-directory, identifies as FirecrawlAgent/1.0, enforces robots.txt compliance, and disables cache reuse and storage (maxAge=0, storeInCache=false). Incompatible with lockdown and stealth or enhanced proxies; proxy &quot;auto&quot; is normalized to &quot;basic&quot;.</summary>
+        public bool? WebBotAuth { get => _explicitNullValueWebBotAuth; set { _explicitNullValueWebBotAuth = value; AdditionalData?.Remove("webBotAuth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webBotAuth"); else _explicitNullProperties?.Remove("webBotAuth"); } }
+        private bool? _explicitNullValueWebBotAuth = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions"/> and sets the default values.
         /// </summary>
@@ -293,6 +298,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             StoreInCache = true;
             Timeout = 60000;
             TimeoutBehavior = global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_timeoutBehavior.Fail;
+            WebBotAuth = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -310,7 +316,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(32)
             {
                 { "actions", n => { Actions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "auditMetadata", n => { AuditMetadata = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata>(global::Soenneker.Firecrawl.OpenApiClient.Models.AuditMetadata.CreateFromDiscriminatorValue); } },
@@ -343,6 +349,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 { "timeoutBehavior", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_timeoutBehavior>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTimeoutBehavior = default; _explicitNullProperties?.Remove("timeoutBehavior"); AdditionalData["timeoutBehavior"] = unknown; } else { TimeoutBehavior = parsed; AdditionalData.Remove("timeoutBehavior"); } } },
                 { "viewport", n => { Viewport = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_viewport>(global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_viewport.CreateFromDiscriminatorValue); } },
                 { "waitFor", n => { WaitFor = n.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue); } },
+                { "webBotAuth", n => { WebBotAuth = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -383,6 +390,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_timeoutBehavior>("timeoutBehavior", TimeoutBehavior);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ScrapeOptions_viewport>("viewport", Viewport);
             writer.WriteObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("waitFor", WaitFor);
+            writer.WriteBoolValue("webBotAuth", WebBotAuth);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

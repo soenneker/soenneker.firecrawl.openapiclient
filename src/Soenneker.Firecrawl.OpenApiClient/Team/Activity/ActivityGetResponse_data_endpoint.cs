@@ -7,6 +7,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Team.Activity
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ActivityGetResponse_data_endpoint
     {
+        [EnumMember(Value = "alexandria")]
+        #pragma warning disable CS1591
+        Alexandria,
+        #pragma warning restore CS1591
         [EnumMember(Value = "scrape")]
         #pragma warning disable CS1591
         Scrape,

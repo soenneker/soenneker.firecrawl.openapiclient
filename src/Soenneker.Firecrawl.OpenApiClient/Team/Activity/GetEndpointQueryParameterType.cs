@@ -8,6 +8,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Team.Activity
     public enum GetEndpointQueryParameterType
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "alexandria")]
+        #pragma warning disable CS1591
+        Alexandria,
+        #pragma warning restore CS1591
         [EnumMember(Value = "scrape")]
         #pragma warning disable CS1591
         Scrape,

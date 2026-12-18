@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Firecrawl.OpenApiClient.Models
 {
     /// <summary>
-    /// Submit feedback for a v2 job. Include at least one substantive signal such as issues, note, valuableSources, valuableResults for search, missingContent, querySuggestions, url, or pageNumbers.
+    /// Submit feedback for a v2 job. For search, scrape, parse, and map, include at least one substantive signal such as issues, note, valuableSources, valuableResults for search, missingContent, querySuggestions, url, or pageNumbers. For jobs, rating is sufficient and optional fields include issues, tags, note, objective, metadata, origin, integration, and externalRequestId.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EndpointFeedbackRequest : global::Soenneker.Firecrawl.OpenApiClient.Models.SearchFeedbackRequest, IParsable
@@ -21,6 +21,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             base.CaptureExplicitNulls(parseNode);
             if (parseNode.GetChildNode("endpoint") is null) { _explicitNullValueEndpoint = default!; _explicitNullProperties?.Remove("endpoint"); }
             else if (parseNode.GetChildNode("endpoint") is { } nullNodeEndpoint && nullNodeEndpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Endpoint = null;
+            if (parseNode.GetChildNode("externalRequestId") is null) { _explicitNullValueExternalRequestId = default!; _explicitNullProperties?.Remove("externalRequestId"); }
+            else if (parseNode.GetChildNode("externalRequestId") is { } nullNodeExternalRequestId && nullNodeExternalRequestId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalRequestId = null;
             if (parseNode.GetChildNode("issues") is null) { _explicitNullValueIssues = default!; _explicitNullProperties?.Remove("issues"); }
             else if (parseNode.GetChildNode("issues") is { } nullNodeIssues && nullNodeIssues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Issues = null;
             if (parseNode.GetChildNode("jobId") is null) { _explicitNullValueJobId = default!; _explicitNullProperties?.Remove("jobId"); }
@@ -29,6 +31,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
             if (parseNode.GetChildNode("note") is null) { _explicitNullValueNote = default!; _explicitNullProperties?.Remove("note"); }
             else if (parseNode.GetChildNode("note") is { } nullNodeNote && nullNodeNote.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Note = null;
+            if (parseNode.GetChildNode("objective") is null) { _explicitNullValueObjective = default!; _explicitNullProperties?.Remove("objective"); }
+            else if (parseNode.GetChildNode("objective") is { } nullNodeObjective && nullNodeObjective.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Objective = null;
             if (parseNode.GetChildNode("pageNumbers") is null) { _explicitNullValuePageNumbers = default!; _explicitNullProperties?.Remove("pageNumbers"); }
             else if (parseNode.GetChildNode("pageNumbers") is { } nullNodePageNumbers && nullNodePageNumbers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PageNumbers = null;
             if (parseNode.GetChildNode("tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("tags"); }
@@ -40,6 +44,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <summary>The endpoint property</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_endpoint? Endpoint { get => _explicitNullValueEndpoint; set { _explicitNullValueEndpoint = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpoint"); else _explicitNullProperties?.Remove("endpoint"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_endpoint? _explicitNullValueEndpoint = default!;
+        /// <summary>Optional caller-supplied correlation identifier.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalRequestId { get => _explicitNullValueExternalRequestId; set { _explicitNullValueExternalRequestId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalRequestId"); else _explicitNullProperties?.Remove("externalRequestId"); } }
+        private string? _explicitNullValueExternalRequestId = default!;
+#nullable restore
+#else
+        public string ExternalRequestId { get => _explicitNullValueExternalRequestId; set { _explicitNullValueExternalRequestId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalRequestId"); else _explicitNullProperties?.Remove("externalRequestId"); } }
+        private string _explicitNullValueExternalRequestId = default!;
+#endif
         /// <summary>The issues property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,9 +64,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public List<string> Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
         private List<string> _explicitNullValueIssues = default!;
 #endif
-        /// <summary>The jobId property</summary>
-        public Guid? JobId { get => _explicitNullValueJobId; set { _explicitNullValueJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobId"); else _explicitNullProperties?.Remove("jobId"); } }
-        private Guid? _explicitNullValueJobId = default!;
+        /// <summary>Job UUID for search, scrape, parse, and map, or the opaque job_... handle (16-32 lowercase hex characters) for jobs.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobId { get => _explicitNullValueJobId; set { _explicitNullValueJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobId"); else _explicitNullProperties?.Remove("jobId"); } }
+        private string? _explicitNullValueJobId = default!;
+#nullable restore
+#else
+        public string JobId { get => _explicitNullValueJobId; set { _explicitNullValueJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobId"); else _explicitNullProperties?.Remove("jobId"); } }
+        private string _explicitNullValueJobId = default!;
+#endif
         /// <summary>Small endpoint-specific metadata object. Must be 8KB or smaller; do not include full endpoint results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,6 +93,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public string Note { get => _explicitNullValueNote; set { _explicitNullValueNote = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("note"); else _explicitNullProperties?.Remove("note"); } }
         private string _explicitNullValueNote = default!;
+#endif
+        /// <summary>Optional goal or objective for the job.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Objective { get => _explicitNullValueObjective; set { _explicitNullValueObjective = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("objective"); else _explicitNullProperties?.Remove("objective"); } }
+        private string? _explicitNullValueObjective = default!;
+#nullable restore
+#else
+        public string Objective { get => _explicitNullValueObjective; set { _explicitNullValueObjective = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("objective"); else _explicitNullProperties?.Remove("objective"); } }
+        private string _explicitNullValueObjective = default!;
 #endif
         /// <summary>The pageNumbers property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -122,10 +153,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "endpoint", n => { Endpoint = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_endpoint>(); } },
+                { "externalRequestId", n => { ExternalRequestId = n.GetStringValue(); } },
                 { "issues", n => { Issues = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "jobId", n => { JobId = n.GetGuidValue(); } },
+                { "jobId", n => { JobId = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_metadata>(global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_metadata.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
+                { "objective", n => { Objective = n.GetStringValue(); } },
                 { "pageNumbers", n => { PageNumbers = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -140,10 +173,12 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_endpoint>("endpoint", Endpoint);
+            writer.WriteStringValue("externalRequestId", ExternalRequestId);
             writer.WriteCollectionOfPrimitiveValues<string>("issues", Issues);
-            writer.WriteGuidValue("jobId", JobId);
+            writer.WriteStringValue("jobId", JobId);
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.EndpointFeedbackRequest_metadata>("metadata", Metadata);
             writer.WriteStringValue("note", Note);
+            writer.WriteStringValue("objective", Objective);
             writer.WriteCollectionOfPrimitiveValues<int?>("pageNumbers", PageNumbers);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteStringValue("url", Url);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
