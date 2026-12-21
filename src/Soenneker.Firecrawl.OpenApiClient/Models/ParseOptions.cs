@@ -135,15 +135,15 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public string Origin { get => _explicitNullValueOrigin; set { _explicitNullValueOrigin = value; AdditionalData?.Remove("origin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("origin"); else _explicitNullProperties?.Remove("origin"); } }
         private string _explicitNullValueOrigin = default!;
 #endif
-        /// <summary>Controls file parser behavior when relevant (for example PDF parser mode).</summary>
+        /// <summary>Controls how files are processed during scraping. Each item is a parser name (`&quot;pdf&quot;` or `&quot;image&quot;`) or a parser object. Both parsers are on by default. - **pdf**: PDF content is extracted and converted to markdown format, with billing based on the number of pages (1 credit per page). - **image**: Raster images (PNG, JPEG, JPEG 2000, TIFF, GIF, BMP, WebP, AVIF) are OCR&apos;d as one-page documents and converted to markdown. SVG and HEIC are not supported.If you pass a list, parsers that are not in the list are off. For example, `[&quot;pdf&quot;]` turns off image OCR, so image URLs fail as unsupported files. When an empty array is passed, the PDF file is returned in base64 encoding with a flat rate of 1 credit for the entire PDF, or 1 credit per page when the PDF is larger than 10 MB.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers>? Parsers { get => _explicitNullValueParsers; set { _explicitNullValueParsers = value; AdditionalData?.Remove("parsers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsers"); else _explicitNullProperties?.Remove("parsers"); } }
-        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers>? _explicitNullValueParsers = default!;
+        public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>? Parsers { get => _explicitNullValueParsers; set { _explicitNullValueParsers = value; AdditionalData?.Remove("parsers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsers"); else _explicitNullProperties?.Remove("parsers"); } }
+        private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>? _explicitNullValueParsers = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers> Parsers { get => _explicitNullValueParsers; set { _explicitNullValueParsers = value; AdditionalData?.Remove("parsers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsers"); else _explicitNullProperties?.Remove("parsers"); } }
-        private List<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers> _explicitNullValueParsers = default!;
+        public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> Parsers { get => _explicitNullValueParsers; set { _explicitNullValueParsers = value; AdditionalData?.Remove("parsers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parsers"); else _explicitNullProperties?.Remove("parsers"); } }
+        private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> _explicitNullValueParsers = default!;
 #endif
         /// <summary>Proxy mode for parse uploads. `/parse` supports only `basic` and `auto`.</summary>
         public global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_proxy? Proxy { get => _explicitNullValueProxy; set { _explicitNullValueProxy = value; AdditionalData?.Remove("proxy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy"); else _explicitNullProperties?.Remove("proxy"); } }
@@ -213,7 +213,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
                 { "integration", n => { Integration = n.GetStringValue(); } },
                 { "onlyMainContent", n => { OnlyMainContent = n.GetBoolValue(); } },
                 { "origin", n => { Origin = n.GetStringValue(); } },
-                { "parsers", n => { Parsers = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers>(global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "parsers", n => { Parsers = n.GetCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "proxy", n => { var parsed = n.GetEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_proxy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProxy = default; _explicitNullProperties?.Remove("proxy"); AdditionalData["proxy"] = unknown; } else { Proxy = parsed; AdditionalData.Remove("proxy"); } } },
                 { "redactPII", n => { RedactPII = n.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue); } },
                 { "removeBase64Images", n => { RemoveBase64Images = n.GetBoolValue(); } },
@@ -239,7 +239,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             writer.WriteStringValue("integration", Integration);
             writer.WriteBoolValue("onlyMainContent", OnlyMainContent);
             writer.WriteStringValue("origin", Origin);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_parsers>("parsers", Parsers);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("parsers", Parsers);
             writer.WriteEnumValue<global::Soenneker.Firecrawl.OpenApiClient.Models.ParseOptions_proxy>("proxy", Proxy);
             writer.WriteObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("redactPII", RedactPII);
             writer.WriteBoolValue("removeBase64Images", RemoveBase64Images);

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Firecrawl.OpenApiClient.Models
 {
     /// <summary>
-    /// For markdown-only monitors, a parseDiff AST `{ files: [...] }`. For JSON-extraction (and mixed-mode) monitors, a per-field `{ previous, current }` map keyed by the JSON path into the extraction (e.g. `plans[0].price`).
+    /// For markdown-only monitors, a parseDiff AST `{ files: [...] }`. For JSON-extraction (and mixed-mode) monitors, a per-field `{ previous, current }` map keyed by the JSON path into the extraction (e.g. `plans[0].price`). Arrays of objects are matched by an identity field (the schema&apos;s `x-key`, else the first unique `id`, `url`, `href`, `link`, `slug`, `sku`, `guid` or `title`), giving paths like `items[url=&quot;https://example.com/p/1&quot;].price`. Added items have `previous: null` and removed items `current: null`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MonitorCheckPage_diff_json : IAdditionalDataHolder, IParsable

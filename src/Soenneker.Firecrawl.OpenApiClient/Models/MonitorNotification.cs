@@ -19,6 +19,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
             else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
+            if (parseNode.GetChildNode("slack") is null) { _explicitNullValueSlack = default!; _explicitNullProperties?.Remove("slack"); }
+            else if (parseNode.GetChildNode("slack") is { } nullNodeSlack && nullNodeSlack.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Slack = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -32,6 +34,16 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
 #else
         public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_email Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
         private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_email _explicitNullValueEmail = default!;
+#endif
+        /// <summary>Slack channel notifications. Your team must connect Slack once in the monitoring dashboard first; enabling Slack or changing the channel without a connection returns 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack? Slack { get => _explicitNullValueSlack; set { _explicitNullValueSlack = value; AdditionalData?.Remove("slack"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack"); else _explicitNullProperties?.Remove("slack"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack? _explicitNullValueSlack = default!;
+#nullable restore
+#else
+        public global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack Slack { get => _explicitNullValueSlack; set { _explicitNullValueSlack = value; AdditionalData?.Remove("slack"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack"); else _explicitNullProperties?.Remove("slack"); } }
+        private global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack _explicitNullValueSlack = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification"/> and sets the default values.
@@ -59,6 +71,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "email", n => { Email = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_email>(global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_email.CreateFromDiscriminatorValue); } },
+                { "slack", n => { Slack = n.GetObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack>(global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,6 +82,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_email>("email", Email);
+            writer.WriteObjectValue<global::Soenneker.Firecrawl.OpenApiClient.Models.MonitorNotification_slack>("slack", Slack);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -1271,7 +1271,7 @@
                   "file": {
                     "type": "string",
                     "format": "binary",
-                    "description": "The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt, .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv."
+                    "description": "The file bytes to parse. Supported document extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt, .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv. Supported raster image extensions (OCR): .png, .jpg, .jpeg, .tif, .tiff, .gif, .bmp, .jp2, .jpx, .jpf, .j2k, .j2c, .webp, .avif (SVG and HEIC are not supported)."
                   },
                   "options": {
                     "$ref": "#/components/schemas/ParseOptions"
@@ -5173,12 +5173,12 @@
                               "audio": {
                                 "type": "string",
                                 "nullable": true,
-                                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour."
+                                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
                               },
                               "video": {
                                 "type": "string",
                                 "nullable": true,
-                                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour."
+                                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
                               },
                               "metadata": {
                                 "type": "object",
@@ -5347,12 +5347,12 @@
                               "audio": {
                                 "type": "string",
                                 "nullable": true,
-                                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour."
+                                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
                               },
                               "video": {
                                 "type": "string",
                                 "nullable": true,
-                                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour."
+                                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
                               },
                               "metadata": {
                                 "type": "object",
@@ -5498,7 +5498,10 @@
                     "lane": {
                       "type": "string",
                       "nullable": true,
-                      "enum": ["instant", "ultra"],
+                      "enum": [
+                        "instant",
+                        "ultra"
+                      ],
                       "description": "The lane the search ran in. `null` when lanes are not enabled for the team."
                     },
                     "maxCredits": {
@@ -8080,6 +8083,593 @@
           }
         }
       }
+    },
+    "/team/web-bot-auth": {
+      "get": {
+        "summary": "Get Web Bot Auth configuration",
+        "description": "Returns the organization custom Web Bot Auth signing key configuration and derived public JWK. Requires an API key with the `Account` permission.",
+        "operationId": "getTeamWebBotAuth",
+        "tags": [
+          "Web Bot Auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current Web Bot Auth configuration for the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "type": "boolean",
+                          "description": "Whether a custom Web Bot Auth signing key is configured for the organization.",
+                          "example": true
+                        },
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether requests with `webBotAuth: true` sign using this custom key. When `false`, requests fall back to Firecrawl default signing.",
+                          "example": true
+                        },
+                        "signatureAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Bare `https://` origin serving `/.well-known/http-message-signatures-directory`.",
+                          "example": "https://crawler.example.com"
+                        },
+                        "userAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "HTTP `User-Agent` header sent on signed requests.",
+                          "example": "Mozilla/5.0 (compatible; ExampleBot/1.0; +https://example.com/bot)"
+                        },
+                        "robotsUserAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 9309 `robots.txt` token enforced on signed requests.",
+                          "example": "ExampleBot"
+                        },
+                        "keyId": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 7638 JWK thumbprint (`kid`) derived from the configured Ed25519 key.",
+                          "example": "4f2b8a1c9d0e3f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3"
+                        },
+                        "publicJwk": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "Public Ed25519 JWK derived from the stored private key.",
+                          "properties": {
+                            "kty": {
+                              "type": "string",
+                              "enum": [
+                                "OKP"
+                              ],
+                              "example": "OKP"
+                            },
+                            "crv": {
+                              "type": "string",
+                              "enum": [
+                                "Ed25519"
+                              ],
+                              "example": "Ed25519"
+                            },
+                            "x": {
+                              "type": "string",
+                              "description": "Base64url-encoded Ed25519 public key bytes."
+                            },
+                            "kid": {
+                              "type": "string",
+                              "description": "RFC 7638 JWK thumbprint."
+                            }
+                          }
+                        },
+                        "privateKeyConfigured": {
+                          "type": "boolean",
+                          "description": "Indicates whether an encrypted private key is stored. The private key value is never returned.",
+                          "example": true
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "ISO 8601 timestamp of the last update (present when `configured` is `true`)."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required Account permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Create or update Web Bot Auth configuration",
+        "description": "Stores or updates the organization custom Ed25519 signing key and crawler identity for `webBotAuth: true` requests. Requires an API key with the `Account` permission.",
+        "operationId": "updateTeamWebBotAuth",
+        "tags": [
+          "Web Bot Auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "enabled",
+                  "signatureAgent",
+                  "userAgent",
+                  "robotsUserAgent"
+                ],
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Enable or disable signing `webBotAuth: true` requests with this custom key.",
+                    "example": true
+                  },
+                  "signatureAgent": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 256,
+                    "description": "Bare `https://` origin with a public DNS hostname (no path, trailing slash, query, or fragment) that serves `/.well-known/http-message-signatures-directory`.",
+                    "example": "https://crawler.example.com"
+                  },
+                  "userAgent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "description": "Printable ASCII HTTP `User-Agent` header sent on signed requests.",
+                    "example": "Mozilla/5.0 (compatible; ExampleBot/1.0; +https://example.com/bot)"
+                  },
+                  "robotsUserAgent": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                    "description": "RFC 9309 `robots.txt` token. Must appear (case-insensitively) within `userAgent`.",
+                    "example": "ExampleBot"
+                  },
+                  "privateKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096,
+                    "description": "Ed25519 PKCS#8 PEM private key (or base64-encoded PEM). Required when first configuring a custom key; omit on subsequent updates to keep the existing key.",
+                    "example": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated Web Bot Auth configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "type": "boolean",
+                          "description": "Whether a custom Web Bot Auth signing key is configured for the organization.",
+                          "example": true
+                        },
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether requests with `webBotAuth: true` sign using this custom key. When `false`, requests fall back to Firecrawl default signing.",
+                          "example": true
+                        },
+                        "signatureAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Bare `https://` origin serving `/.well-known/http-message-signatures-directory`.",
+                          "example": "https://crawler.example.com"
+                        },
+                        "userAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "HTTP `User-Agent` header sent on signed requests.",
+                          "example": "Mozilla/5.0 (compatible; ExampleBot/1.0; +https://example.com/bot)"
+                        },
+                        "robotsUserAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 9309 `robots.txt` token enforced on signed requests.",
+                          "example": "ExampleBot"
+                        },
+                        "keyId": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 7638 JWK thumbprint (`kid`) derived from the configured Ed25519 key.",
+                          "example": "4f2b8a1c9d0e3f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3"
+                        },
+                        "publicJwk": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "Public Ed25519 JWK derived from the stored private key.",
+                          "properties": {
+                            "kty": {
+                              "type": "string",
+                              "enum": [
+                                "OKP"
+                              ],
+                              "example": "OKP"
+                            },
+                            "crv": {
+                              "type": "string",
+                              "enum": [
+                                "Ed25519"
+                              ],
+                              "example": "Ed25519"
+                            },
+                            "x": {
+                              "type": "string",
+                              "description": "Base64url-encoded Ed25519 public key bytes."
+                            },
+                            "kid": {
+                              "type": "string",
+                              "description": "RFC 7638 JWK thumbprint."
+                            }
+                          }
+                        },
+                        "privateKeyConfigured": {
+                          "type": "boolean",
+                          "description": "Indicates whether an encrypted private key is stored. The private key value is never returned.",
+                          "example": true
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "ISO 8601 timestamp of the last update (present when `configured` is `true`)."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid configuration or missing privateKey on initial setup.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required Account permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Custom Web Bot Auth keys are not enabled on this deployment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Web Bot Auth configuration",
+        "description": "Deletes the organization custom Web Bot Auth signing key configuration so `webBotAuth: true` requests revert to Firecrawl default signing. Requires an API key with the `Account` permission.",
+        "operationId": "deleteTeamWebBotAuth",
+        "tags": [
+          "Web Bot Auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empty configuration returned after deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "type": "boolean",
+                          "description": "Whether a custom Web Bot Auth signing key is configured for the organization.",
+                          "example": true
+                        },
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether requests with `webBotAuth: true` sign using this custom key. When `false`, requests fall back to Firecrawl default signing.",
+                          "example": true
+                        },
+                        "signatureAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Bare `https://` origin serving `/.well-known/http-message-signatures-directory`.",
+                          "example": "https://crawler.example.com"
+                        },
+                        "userAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "HTTP `User-Agent` header sent on signed requests.",
+                          "example": "Mozilla/5.0 (compatible; ExampleBot/1.0; +https://example.com/bot)"
+                        },
+                        "robotsUserAgent": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 9309 `robots.txt` token enforced on signed requests.",
+                          "example": "ExampleBot"
+                        },
+                        "keyId": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "RFC 7638 JWK thumbprint (`kid`) derived from the configured Ed25519 key.",
+                          "example": "4f2b8a1c9d0e3f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3"
+                        },
+                        "publicJwk": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "Public Ed25519 JWK derived from the stored private key.",
+                          "properties": {
+                            "kty": {
+                              "type": "string",
+                              "enum": [
+                                "OKP"
+                              ],
+                              "example": "OKP"
+                            },
+                            "crv": {
+                              "type": "string",
+                              "enum": [
+                                "Ed25519"
+                              ],
+                              "example": "Ed25519"
+                            },
+                            "x": {
+                              "type": "string",
+                              "description": "Base64url-encoded Ed25519 public key bytes."
+                            },
+                            "kid": {
+                              "type": "string",
+                              "description": "RFC 7638 JWK thumbprint."
+                            }
+                          }
+                        },
+                        "privateKeyConfigured": {
+                          "type": "boolean",
+                          "description": "Indicates whether an encrypted private key is stored. The private key value is never returned.",
+                          "example": true
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "ISO 8601 timestamp of the last update (present when `configured` is `true`)."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required Account permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/team/web-bot-auth/verify": {
+      "post": {
+        "summary": "Verify Web Bot Auth key directory",
+        "description": "Fetches `/.well-known/http-message-signatures-directory` from the configured `signatureAgent` origin and verifies that the published JWKS includes the configured Ed25519 key with a valid `Content-Digest` and RFC 9421 signature. Requires an API key with the `Account` permission.",
+        "operationId": "verifyTeamWebBotAuth",
+        "tags": [
+          "Web Bot Auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Directory verification result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "ok": {
+                          "type": "boolean",
+                          "description": "Whether the directory published the configured key with a valid digest and signature.",
+                          "example": true
+                        },
+                        "directoryUrl": {
+                          "type": "string",
+                          "description": "Full key directory URL that was fetched.",
+                          "example": "https://crawler.example.com/.well-known/http-message-signatures-directory"
+                        },
+                        "statusCode": {
+                          "type": "integer",
+                          "description": "HTTP status code returned by the directory endpoint, when reachable.",
+                          "example": 200
+                        },
+                        "keyFound": {
+                          "type": "boolean",
+                          "description": "Whether the configured Ed25519 public key was found in the published JWKS.",
+                          "example": true
+                        },
+                        "digestValid": {
+                          "type": "boolean",
+                          "description": "Whether the response `Content-Digest` SHA-256 header matched the body.",
+                          "example": true
+                        },
+                        "signatureValid": {
+                          "type": "boolean",
+                          "description": "Whether the RFC 9421 HTTP Message Signature verified against the configured key.",
+                          "example": true
+                        },
+                        "error": {
+                          "type": "string",
+                          "description": "Failure reason when `ok` is `false`."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required Account permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No custom Web Bot Auth key is configured for this organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -9094,6 +9684,27 @@
                 "description": "Include changed page details in email summaries."
               }
             }
+          },
+          "slack": {
+            "type": "object",
+            "description": "Slack channel notifications. Your team must connect Slack once in the monitoring dashboard first; enabling Slack or changing the channel without a connection returns 400.",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "default": false
+              },
+              "channelId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Slack channel ID in the connected workspace. Required when enabled is true."
+              },
+              "channelName": {
+                "type": "string",
+                "maxLength": 128,
+                "description": "Display name of the channel."
+              }
+            }
           }
         }
       },
@@ -9585,7 +10196,7 @@
               },
               "json": {
                 "type": "object",
-                "description": "For markdown-only monitors, a parseDiff AST `{ files: [...] }`. For JSON-extraction (and mixed-mode) monitors, a per-field `{ previous, current }` map keyed by the JSON path into the extraction (e.g. `plans[0].price`)."
+                "description": "For markdown-only monitors, a parseDiff AST `{ files: [...] }`. For JSON-extraction (and mixed-mode) monitors, a per-field `{ previous, current }` map keyed by the JSON path into the extraction (e.g. `plans[0].price`). Arrays of objects are matched by an identity field (the schema's `x-key`, else the first unique `id`, `url`, `href`, `link`, `slug`, `sku`, `guid` or `title`), giving paths like `items[url=\"https://example.com/p/1\"].price`. Added items have `previous: null` and removed items `current: null`."
               }
             }
           },
@@ -10642,10 +11253,20 @@
           },
           "parsers": {
             "type": "array",
-            "description": "Controls file parser behavior when relevant (for example PDF parser mode).",
+            "description": "Controls how files are processed during scraping. Each item is a parser name (`\"pdf\"` or `\"image\"`) or a parser object. Both parsers are on by default.\n\n - **pdf**: PDF content is extracted and converted to markdown format, with billing based on the number of pages (1 credit per page).\n - **image**: Raster images (PNG, JPEG, JPEG 2000, TIFF, GIF, BMP, WebP, AVIF) are OCR'd as one-page documents and converted to markdown. SVG and HEIC are not supported.\n\nIf you pass a list, parsers that are not in the list are off. For example, `[\"pdf\"]` turns off image OCR, so image URLs fail as unsupported files. When an empty array is passed, the PDF file is returned in base64 encoding with a flat rate of 1 credit for the entire PDF, or 1 credit per page when the PDF is larger than 10 MB.",
             "items": {
               "oneOf": [
                 {
+                  "title": "Parser name",
+                  "type": "string",
+                  "enum": [
+                    "pdf",
+                    "image"
+                  ],
+                  "description": "Shorthand for a parser object with default options. `\"pdf\"` is the same as `{ \"type\": \"pdf\" }`."
+                },
+                {
+                  "title": "PDF",
                   "type": "object",
                   "properties": {
                     "type": {
@@ -10662,13 +11283,13 @@
                         "ocr"
                       ],
                       "default": "auto",
-                      "description": "PDF parsing mode. \"fast\": text-only extraction. \"auto\": text-first with OCR fallback. \"ocr\": OCR on every page."
+                      "description": "PDF parsing mode. \"fast\": text-based extraction only (embedded text, fastest). \"auto\" (default): attempts fast extraction first, falls back to OCR if needed. \"ocr\": forces OCR parsing on every page."
                     },
                     "maxPages": {
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 10000,
-                      "description": "Maximum number of pages to parse from the PDF."
+                      "description": "Maximum number of pages to parse from the PDF. Must be a positive integer up to 10000."
                     },
                     "pages": {
                       "type": "boolean",
@@ -10690,13 +11311,29 @@
                     "type"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "title": "Image",
+                  "type": "object",
+                  "description": "Image OCR parser. It has no options. The PDF options (`mode`, `maxPages`, `pages`, `blocks`, `pageMarkers`) do not apply to images.",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "image"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             },
             "default": [
-              {
-                "type": "pdf"
-              }
+              "pdf",
+              "image"
             ]
           },
           "skipTlsVerification": {
@@ -11610,12 +12247,12 @@
               "audio": {
                 "type": "string",
                 "nullable": true,
-                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour."
+                "description": "Signed URL to the extracted MP3 audio file if `audio` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
               },
               "video": {
                 "type": "string",
                 "nullable": true,
-                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour."
+                "description": "Signed URL to the extracted video file if `video` is in `formats`. The signed URL expires after 1 hour, or after 24 hours with zero data retention."
               },
               "answer": {
                 "type": "string",

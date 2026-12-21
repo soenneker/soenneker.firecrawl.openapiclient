@@ -7,6 +7,7 @@ using Soenneker.Firecrawl.OpenApiClient.Team.CreditUsage;
 using Soenneker.Firecrawl.OpenApiClient.Team.QueueStatus;
 using Soenneker.Firecrawl.OpenApiClient.Team.ThreatProtection;
 using Soenneker.Firecrawl.OpenApiClient.Team.TokenUsage;
+using Soenneker.Firecrawl.OpenApiClient.Team.WebBotAuth;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -43,6 +44,11 @@ namespace Soenneker.Firecrawl.OpenApiClient.Team
         public global::Soenneker.Firecrawl.OpenApiClient.Team.TokenUsage.TokenUsageRequestBuilder TokenUsage
         {
             get => new global::Soenneker.Firecrawl.OpenApiClient.Team.TokenUsage.TokenUsageRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The webBotAuth property</summary>
+        public global::Soenneker.Firecrawl.OpenApiClient.Team.WebBotAuth.WebBotAuthRequestBuilder WebBotAuth
+        {
+            get => new global::Soenneker.Firecrawl.OpenApiClient.Team.WebBotAuth.WebBotAuthRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Firecrawl.OpenApiClient.Team.TeamRequestBuilder"/> and sets the default values.
