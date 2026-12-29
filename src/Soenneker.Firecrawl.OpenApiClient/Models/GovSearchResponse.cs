@@ -40,7 +40,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <summary>The success property</summary>
         public bool? Success { get => _explicitNullValueSuccess; set { _explicitNullValueSuccess = value; AdditionalData?.Remove("success"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("success"); else _explicitNullProperties?.Remove("success"); } }
         private bool? _explicitNullValueSuccess = default!;
-        /// <summary>Optional warning message. Returned when a request omits `jurisdiction` and results span multiple or unlabelled jurisdictions, or when upstream notes apply.</summary>
+        /// <summary>Optional warning message. Returned with no results when the search looks like it is about another country&apos;s government. Also returned when a request omits `jurisdiction` and results span multiple or unlabelled jurisdictions, or when upstream notes apply.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Warning { get => _explicitNullValueWarning; set { _explicitNullValueWarning = value; AdditionalData?.Remove("warning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warning"); else _explicitNullProperties?.Remove("warning"); } }
