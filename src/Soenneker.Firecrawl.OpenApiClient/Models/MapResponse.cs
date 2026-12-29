@@ -19,6 +19,8 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("links") is null) { _explicitNullValueLinks = default!; _explicitNullProperties?.Remove("links"); }
             else if (parseNode.GetChildNode("links") is { } nullNodeLinks && nullNodeLinks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Links = null;
+            if (parseNode.GetChildNode("sitemapFound") is null) { _explicitNullValueSitemapFound = default!; _explicitNullProperties?.Remove("sitemapFound"); }
+            else if (parseNode.GetChildNode("sitemapFound") is { } nullNodeSitemapFound && nullNodeSitemapFound.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SitemapFound = null;
             if (parseNode.GetChildNode("success") is null) { _explicitNullValueSuccess = default!; _explicitNullProperties?.Remove("success"); }
             else if (parseNode.GetChildNode("success") is { } nullNodeSuccess && nullNodeSuccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Success = null;
             if (parseNode.GetChildNode("warning") is null) { _explicitNullValueWarning = default!; _explicitNullProperties?.Remove("warning"); }
@@ -37,10 +39,13 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         public List<global::Soenneker.Firecrawl.OpenApiClient.Models.MapResponse_links> Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("links"); else _explicitNullProperties?.Remove("links"); } }
         private List<global::Soenneker.Firecrawl.OpenApiClient.Models.MapResponse_links> _explicitNullValueLinks = default!;
 #endif
+        /// <summary>Whether at least one URL was read from the site&apos;s sitemap. `false` means sitemaps were checked and none returned a URL. Omitted when sitemaps were not checked, such as with `sitemap` set to `skip`. Returned links still go through the path, subdomain and `limit` filters, so `true` with few links is possible.</summary>
+        public bool? SitemapFound { get => _explicitNullValueSitemapFound; set { _explicitNullValueSitemapFound = value; AdditionalData?.Remove("sitemapFound"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sitemapFound"); else _explicitNullProperties?.Remove("sitemapFound"); } }
+        private bool? _explicitNullValueSitemapFound = default!;
         /// <summary>The success property</summary>
         public bool? Success { get => _explicitNullValueSuccess; set { _explicitNullValueSuccess = value; AdditionalData?.Remove("success"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("success"); else _explicitNullProperties?.Remove("success"); } }
         private bool? _explicitNullValueSuccess = default!;
-        /// <summary>Advisory message returned when crawl-only options (`includePaths`, `excludePaths`, `regexOnFullURL`, `crawlEntireDomain`, `deduplicateSimilarURLs`, `delay`, `ignoreRobotsTxt`) are passed and ignored, or when very few results are found for a non-base domain URL.</summary>
+        /// <summary>Advisory message returned when crawl-only options (`includePaths`, `excludePaths`, `regexOnFullURL`, `crawlEntireDomain`, `deduplicateSimilarURLs`, `delay`, `ignoreRobotsTxt`, `maxDiscoveryDepth`) are passed and ignored, or when very few results are found for a non-base domain URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Warning { get => _explicitNullValueWarning; set { _explicitNullValueWarning = value; AdditionalData?.Remove("warning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warning"); else _explicitNullProperties?.Remove("warning"); } }
@@ -73,9 +78,10 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MapResponse_links>(global::Soenneker.Firecrawl.OpenApiClient.Models.MapResponse_links.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "sitemapFound", n => { SitemapFound = n.GetBoolValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "warning", n => { Warning = n.GetStringValue(); } },
             };
@@ -88,6 +94,7 @@ namespace Soenneker.Firecrawl.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Firecrawl.OpenApiClient.Models.MapResponse_links>("links", Links);
+            writer.WriteBoolValue("sitemapFound", SitemapFound);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("warning", Warning);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
